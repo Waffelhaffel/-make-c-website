@@ -22,7 +22,7 @@ npm run dev          # http://localhost:3000 (Turbopack)
 | `npm run start` | Production-Server, Voraussetzung für `npm run e2e` |
 | `npx tsc --noEmit` | **Pflicht-Gate, siehe unten** |
 | `npm run lint` | ESLint (`next/core-web-vitals` + `next/typescript`) |
-| `npm run e2e` | 55 Playwright-Checks gegen den Production-Build → [`e2e/README.md`](e2e/README.md) |
+| `npm run e2e` | 56 Playwright-Checks gegen den Production-Build → [`e2e/README.md`](e2e/README.md) |
 
 ⚠️ **Der Build ist kein Gate.** `next.config.ts` setzt `typescript.ignoreBuildErrors`
 und `eslint.ignoreDuringBuilds` auf `true` — ein Typfehler bricht den Build **nicht**

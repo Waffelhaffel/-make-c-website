@@ -60,13 +60,17 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
               {/* Abdunklung auf 55 %: bei 30 % stand das Genre-Label (das kleine
                   gesperrte Wort) auf hellen Stills praktisch im Bild und war
                   kaum zu lesen. */}
-              <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+              {/* Ohne Maus (`hover: none`, Handy und Tablet) stehen Label und Name
+                  seit 27.12.2026 dauerhaft da — vorher sah man dort nur Bilder.
+                  Form wie die Kacheln auf /work: unten links auf einem Verlauf
+                  statt mittig auf der Abdunklung, damit das Bild hell bleibt. */}
+              <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-b [@media(hover:none)]:from-transparent [@media(hover:none)]:to-black/80 [@media(hover:none)]:opacity-100" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none [@media(hover:none)]:items-start [@media(hover:none)]:justify-end [@media(hover:none)]:pb-5 [@media(hover:none)]:text-left [@media(hover:none)]:opacity-100">
                 {/* text-small (18px Bold) statt text-meta (14px Book) und volles
                     Weiß statt /80. Die Sperrung von 0.3em auf 0.2em zurück:
                     gesperrte Versalien in 14px waren der eigentliche Grund,
                     warum das Label schwer zu erfassen war. */}
-                <p className="font-gotham text-small uppercase tracking-[0.2em] text-white mb-3 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
+                <p className="font-gotham text-small uppercase tracking-[0.2em] text-white mb-3 [@media(hover:none)]:mb-1 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
                   {project.label}
                 </p>
                 <p className="font-gotham text-h4 text-white uppercase">{project.name}</p>

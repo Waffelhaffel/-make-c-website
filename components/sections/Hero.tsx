@@ -14,6 +14,8 @@ type HeroProps = {
 const INTRO_DELAY = 0.2;
 const INTRO_STAGGER = 0.05;
 const INTRO_DURATION = 0.8;
+/** Dieselbe Kurve wie `HOUSE_EASE`, als CSS. */
+const INTRO_EASE_CSS = "cubic-bezier(0.22,1,0.36,1)";
 const HOUSE_EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -90,29 +92,6 @@ export function Hero({ data }: HeroProps) {
   const skewValue = useTransform(scrollY, [0, 1000], [0, -15]);
   const smoothSkew = useSpring(skewValue, { damping: 20, stiffness: 100 });
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: INTRO_STAGGER,
-        delayChildren: INTRO_DELAY,
-      },
-    },
-  };
-
-  const letterVariants = {
-    hidden: { y: 100, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: INTRO_DURATION,
-        ease: HOUSE_EASE,
-      },
-    },
-  };
-
   // Zeile 2 kann zwischen mehreren Wörtern wechseln. Das erste steht beim
   // Laden und fliegt mit dem Intro ein; erst danach übernimmt der Wechsler.
   const rotation = [data.headlineLine2, ...(data.headlineLine2Cycle ?? [])];
@@ -141,6 +120,16 @@ export function Hero({ data }: HeroProps) {
       window.clearInterval(interval);
     };
   }, [rotation.length, data.headlineLine1, data.headlineLine2]);
+
+  // Das Intro läuft seit 27.12.2026 als CSS-Animation (`hero-in` in globals.css),
+  // nicht mehr über framer-motion: `initial={{ opacity: 0 }}` hing an der
+  // Hydration, und auf langsamen Handys stand der ganze Text erst nach rund 5 s
+  // da. Zeiten und Kurven sind dieselben, der Start ist jetzt das erste Bild.
+  // Der Versatz zählt über alle Zeilen durch.
+  const letterDelay = (lineIndex: number, charIndex: number) =>
+    INTRO_DELAY +
+    (lines.slice(0, lineIndex).reduce((n, l) => n + l.text.length, 0) + charIndex) *
+      INTRO_STAGGER;
 
   const lines = [
     { text: data.headlineLine1 },
@@ -177,13 +166,7 @@ export function Hero({ data }: HeroProps) {
         </div>
 
         <div className="relative flex-1 flex flex-col justify-center items-start w-full z-10">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="w-full"
-            style={{ skewY: smoothSkew }}
-          >
+          <motion.div className="w-full" style={{ skewY: smoothSkew }}>
             <h1 className="font-gotham text-[16vw] sm:text-[13vw] lg:text-[10.5vw] leading-[0.95] font-bold italic tracking-[-0.03em] uppercase text-white flex flex-col">
               {/* Screenreader und Suchmaschinen bekommen den ganzen Satz — sichtbar
                   sind Einzelbuchstaben und ein Wort, das wechselt. */}
@@ -218,13 +201,15 @@ export function Hero({ data }: HeroProps) {
                     /* pr verhindert, dass der Italic-Überhang des letzten Buchstabens abgeschnitten wird */
                     <span className="flex pr-[0.1em]">
                       {letters(line.text).map((char, charIndex) => (
-                        <motion.span
+                        <span
                           key={charIndex}
-                          variants={letterVariants}
-                          className="inline-block"
+                          className="inline-block [--von-y:100px]"
+                          style={{
+                            animation: `hero-in ${INTRO_DURATION}s ${INTRO_EASE_CSS} ${letterDelay(lineIndex, charIndex).toFixed(2)}s both`,
+                          }}
                         >
                           {char}
-                        </motion.span>
+                        </span>
                       ))}
                     </span>
                   )}
@@ -232,27 +217,17 @@ export function Hero({ data }: HeroProps) {
               ))}
             </h1>
             {data.subheadline && (
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
-                className="font-garamond font-semibold italic text-[clamp(1.5rem,3vw,3rem)] text-white mt-6"
-              >
+              <p className="animate-[hero-in_0.8s_ease-out_1s_both] [--von-x:-20px] font-garamond font-semibold italic text-[clamp(1.5rem,3vw,3rem)] text-white mt-6">
                 {data.subheadline}
-              </motion.p>
+              </p>
             )}
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="relative flex justify-between font-gotham text-meta text-white w-full z-10"
-        >
+        <div className="animate-[hero-in_0.8s_ease-out_1.2s_both] [--von-y:20px] relative flex justify-between font-gotham text-meta text-white w-full z-10">
           <div className="text-left">{data.cornerLeft}</div>
           <div className="text-right">{data.cornerRight}</div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Swoosh sitzt wie im Figma auf der Unterkante des Videos (halb drüber, halb drunter) */}

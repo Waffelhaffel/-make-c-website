@@ -122,6 +122,30 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   await ctx.close();
 }
 
+// F) Flaches Fenster: jede Sektion muss beim Durchscrollen sichtbar werden. Bis
+// 27.12.2026 blieben die Leistungen unter 817 px Fensterhöhe leer (MotionSection).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 640 } });
+  const p = await ctx.newPage();
+  const unsichtbar = [];
+  for (const pfad of ["/", "/leistungen/branded-entertainment"]) {
+    await p.goto(`${BASE}${pfad}`, { waitUntil: "load" });
+    await sleep(600);
+    const hoehe = await p.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < hoehe; y += 300) {
+      await p.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+      await sleep(40);
+    }
+    await sleep(800);
+    unsichtbar.push(...(await p.evaluate(() =>
+      [...document.querySelectorAll("main section")]
+        .filter((s) => Number(getComputedStyle(s).opacity) < 1)
+        .map((s) => `${location.pathname}#${s.id || s.innerText.slice(0, 30)}`))));
+  }
+  check("F-sektionen-flaches-fenster", unsichtbar.length === 0, { unsichtbar });
+  await ctx.close();
+}
+
 await browser.close();
 const failed = rows.filter((r) => !r.ok);
 console.log(`\n=== ${rows.length - failed.length}/${rows.length} bestanden ===`);

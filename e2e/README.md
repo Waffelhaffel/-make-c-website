@@ -1,6 +1,6 @@
 # E2E-Prüfungen
 
-55 Checks in fünf Suiten, mit echtem Chrome gegen den **Production-Build**. Sie
+56 Checks in fünf Suiten, mit echtem Chrome gegen den **Production-Build**. Sie
 sichern das Verhalten ab, das sich nicht im HTML ablesen lässt: Scrollpositionen,
 Einblend-Zeitpunkte, Scroll-Locks, Zurück-Navigation, Weiterleitungen.
 
@@ -45,7 +45,7 @@ läuft: beide schreiben nach `.next/`.
 | Datei | Checks | Deckt ab |
 |---|---|---|
 | `verify-fix.mjs` | 20 | Die drei Scroll-Bugs von 08/2026: Momentum beim Navigieren, Zurück-Position, Anker von Unterseiten. Dazu Modal-Lock und Konsole über alle Routen. |
-| `verify-anchor.mjs` | 7 | Deep-Link mit Hash, Anker aus Seitenmenü und Header, Filter und Case-Fenster auf `/work` |
+| `verify-anchor.mjs` | 8 | Deep-Link mit Hash, Anker aus Seitenmenü und Header, Filter und Case-Fenster auf `/work`, alle Sektionen sichtbar im flachen Fenster |
 | `journey.mjs` | 4 | Der vom Nutzer beschriebene Weg: scrollen, Kachel klicken, zurück — mit echtem Mausrad, Desktop und Mobile |
 | `leistungen-weg.mjs` | 12 | Nach dem Entfall der Übersichtsseite: `#service` als Ziel von Nav, Brotkrume und 404, plus die 307 von `/leistungen` |
 | `selected-work.mjs` | 12 | Die sechs Selected-Work-Kacheln, ihre Case-Fenster, das Raster auf `/work`, Kategoriefilter, Mobile |
