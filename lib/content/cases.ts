@@ -8,7 +8,8 @@ import type { CaseStudy } from "./types";
 // aufnehmen will, holt es per `git show` aus dem Stand vom 11.08.2026 zurück;
 // die Bilddateien liegen unverändert unter `public/work/`.
 //
-// ⚠️ **33 Cases, Stand 17.11.2026** (neu: `the-perfect-jean`;
+// ⚠️ **34 Cases, Stand 27.12.2026** (neu: `flughafen-koeln-bonn-last-minute`;
+// am 17.11.2026 `the-perfect-jean`;
 // `koelnmesse-anuga-pressekonferenz` zeigt seit diesem Tag die Avatar-PK von
 // 2026 statt der von 2023). ⚠️ Die CNC-Formate „Catch Us" und „Most Wanted"
 // sind **bewusst keine Cases** (User-Vorgabe 17.11.2026: make/c hat dort nur
@@ -51,7 +52,47 @@ import type { CaseStudy } from "./types";
 // Bilder liegen unter `public/work/<slug>.webp` (max. 1600 px, WebP).
 
 export const CASES: CaseStudy[] = [
-  // Die zwei Einträge vom 17.11.2026 stehen oben und damit zuerst unter 2026.
+  // Neueste zuerst: innerhalb von 2026 zählt die Reihenfolge hier.
+  {
+    // ⚠️ Nicht mit `flughafen-koeln-bonn` verwechseln — das ist der informative
+    // Imagefilm „Tag und Nacht" (Frühjahr 2026), auf den die Startseiten-Kachel
+    // zeigt. Dieser hier ist der emotionale Film aus demselben Pitch.
+    slug: "flughafen-koeln-bonn-last-minute",
+    client: "Flughafen Köln Bonn",
+    project: "Emotionsfilm „Last Minute – A CGN Story“",
+    // Veröffentlichung: Dezember 2026 (YouTube: 14.12.2026).
+    year: "2026",
+    category: "Video Produktion · Video Branded Entertainment",
+    categories: ["video-produktion", "branded-entertainment"],
+    kicker: "/ Case Study /",
+    // Text vom User (Word-Entwurf vom 21.12.2026), unverändert.
+    summary:
+      "Zwei Reisen, ein Ziel: Maya macht sich auf den Weg zu ihrem kranken Vater nach Köln. Zur selben Zeit ist ein dringend benötigtes Medikament unterwegs – über das UPS-Netzwerk und den Flughafen Köln Bonn bis in die Uniklinik. Am frühen Morgen kreuzen sich beide Wege am Krankenbett, und der Vater lächelt: „Schon viel besser, mein Schatz.“\n\n" +
+      "„Last Minute – A CGN Story“ geht auf denselben Pitch zurück wie unser Imagefilm „Tag und Nacht“, ist aber ein eigenständiger Film. Statt zu informieren, setzt er ganz auf Emotion und orientiert sich dabei bewusst an den großen Weihnachtskampagnen bekannter Marken. Gleichzeitig macht er sichtbar, was der 24-Stunden-Betrieb leistet und welche Bedeutung der Flughafen und die dort ansässigen Unternehmen für die ganze Region haben.\n\n" +
+      "Gedreht haben wir an sechs Tagen und ausschließlich in der Region: am Flughafen, im UPS Center in Köln-Ehrenfeld, in der Uniklinik Köln, im MediaPark sowie an Locations in Deutz und Lindenthal. Mit an Bord waren auch UPS Deutschland und Eurowings: Die Airline stellte uns über Nacht eine Maschine zur Verfügung. Regie führte Luis Fernández, das Team umfasste bis zu 14 Personen.\n\n" +
+      "Eine eigene Disziplin war der Dreh auf dem Vorfeld: Unser komplettes Equipment wurde vorab geröntgt, die Crew durchlief Sicherheitsüberprüfungen und absolvierte zum Teil spezielle Sicherheitsschulungen.\n\n" +
+      "Entstanden ist ein rund dreiminütiger Film, der die Emotion großer Markenkampagnen mit echtem Lokalkolorit verbindet, und das bei deutlich kleinerem Budget. Veröffentlicht wurde er im Rahmen einer Kampagne des Flughafens: Den Auftakt machten drei Preview-Clips, die nacheinander auf Instagram erschienen. Im Dezember 2026 lief der Film dann exklusiv in vielen großen Kinosälen in Köln und Bonn im Vorprogramm – mitten in der Saison der großen Weihnachtsspots. Danach ging er online: im Intranet des Flughafens, auf YouTube, Instagram und LinkedIn.",
+    // Die drei Punkte aus dem Feld „Unterzeile" des Entwurfs.
+    services: [
+      "6 Drehtage, bis zu 14 Personen im Team",
+      "Dreh u. a. auf dem Flughafenvorfeld",
+      "Im Kino-Vorprogramm in Köln und Bonn",
+    ],
+    // 3:17 min, auf dem Kanal des Flughafens. Heißt dort „Last Minute: Wenn jede
+    // Sekunde zählt" — der Case-Titel folgt dem Entwurf des Users.
+    video: "https://www.youtube.com/watch?v=Bop04QNCDlo",
+    // Kein Bild geliefert: beides sind YouTube-Vorschaubilder (1280×720), lokal
+    // abgelegt (Originale in `assets/masters/work/`). Kachel = Filmszene ohne
+    // Text, das Gesicht steht mittig und trägt den 4:5-Beschnitt; im
+    // Case-Fenster steht das offizielle Titelbild mit Schriftzug.
+    image: { src: "/work/flughafen-koeln-bonn-last-minute.webp", alt: "Flughafen Köln Bonn — Szene aus „Last Minute – A CGN Story“" },
+    poster: { src: "/work/flughafen-koeln-bonn-last-minute-poster.webp", alt: "Flughafen Köln Bonn — Titelbild von „Last Minute – A CGN Story“ auf dem nächtlichen Vorfeld" },
+    credits: [
+      { role: "Regie", name: "Luis Fernández" },
+      { role: "Producer", name: "Mike Krack" },
+      { role: "Kamera", name: "Mohamed Bangura" },
+    ],
+  },
   {
     slug: "koelnmesse-anuga-pressekonferenz",
     // Seit 17.11.2026 die Avatar-PK von 2026 (User-Lieferung „Anuga FoodTec
@@ -88,6 +129,16 @@ export const CASES: CaseStudy[] = [
     // „PK-China-V1", 10:06 min, bei Vimeo hochgeladen am 17.11.2026 (oEmbed
     // geprüft). ⚠️ Privacy-Hash `/bbad4dfe04` muss dranbleiben — ohne ihn 403.
     video: "https://vimeo.com/1247603171/bbad4dfe04",
+    // Casefilm, 55 s (User-Lieferung 27.12.2026, oEmbed geprüft). ⚠️ Auch hier
+    // muss der Privacy-Hash dranbleiben. Standbild ist ein Frame bei 0:26 statt
+    // des Vimeo-Vorschaubilds: dessen Titelkarte schreibt den Kunden „Kölnmesse"
+    // (richtig: Koelnmesse) — der Fehler steckt auch im Film selbst.
+    secondaryVideos: [
+      {
+        url: "https://vimeo.com/1249759860/02d20eac08",
+        poster: { src: "/work/koelnmesse-anuga-pressekonferenz-video-2.webp", alt: "Anuga FoodTec 2026 — Casefilm zur Pressekonferenz mit KI-Avataren" },
+      },
+    ],
     // Bild 1 der Lieferung (16:9, beide Avatare), dient auch als Standbild im
     // Case-Fenster. Das 4:5-Raster auf /work schnitte mittig genau zwischen die
     // zwei Personen — `imagePosition` setzt den Ausschnitt auf Oliver Frese.

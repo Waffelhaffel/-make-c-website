@@ -55,8 +55,8 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * `WorkGrid` blendet leere Kategorien aus.
  */
 export const CONTENT = {
-  /** Cases in `CASES` = Kacheln auf /work. 01.09.2026: 32 → 31, `ihk-koeln` entfallen; 05.10.2026: → 32, `koeln-marathon` neu; 17.11.2026: → 33, `the-perfect-jean` neu (die CNC-Formate sind bewusst keine Cases). */
-  CASES: 33,
+  /** Cases in `CASES` = Kacheln auf /work. 01.09.2026: 32 → 31, `ihk-koeln` entfallen; 05.10.2026: → 32, `koeln-marathon` neu; 17.11.2026: → 33, `the-perfect-jean` neu (die CNC-Formate sind bewusst keine Cases); 27.12.2026: → 34, `flughafen-koeln-bonn-last-minute` neu. */
+  CASES: 34,
   /** Ein Filter-Chip und seine erwartete Trefferzahl. 01.09.2026: 9 → 8, `ihk-koeln` war `event-content`; 05.10.2026: → 9 (`koeln-marathon`). 17.11.2026 unverändert: der ersetzte Anuga-Case bleibt `event-content`. */
   FILTER: { label: "Video Event Content", treffer: 9 },
   /** Kacheln in `SELECTED_WORK` (`lib/data.ts`). */
