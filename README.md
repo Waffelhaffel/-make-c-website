@@ -18,17 +18,17 @@ npm run dev          # http://localhost:3000 (Turbopack)
 |---|---|
 | `npm run dev` | Dev-Server mit Turbopack |
 | `npm run dev:webpack` | Fallback, falls Turbopack zickt |
-| `npm run build` | Production-Build (voll statisch, nutzt webpack) |
+| `npm run build` | Production-Build (voll statisch, Turbopack) |
 | `npm run start` | Production-Server, Voraussetzung für `npm run e2e` |
 | `npx tsc --noEmit` | **Pflicht-Gate, siehe unten** |
 | `npm run lint` | ESLint (`next/core-web-vitals` + `next/typescript`) |
 | `npm run e2e` | 56 Playwright-Checks gegen den Production-Build → [`e2e/README.md`](e2e/README.md) |
 
 ⚠️ **Der Build ist kein Gate.** `next.config.ts` setzt `typescript.ignoreBuildErrors`
-und `eslint.ignoreDuringBuilds` auf `true` — ein Typfehler bricht den Build **nicht**
+auf `true`, und ESLint ruft Next 16 nicht mehr auf — ein Typfehler bricht den Build **nicht**
 ab und landet unbemerkt im Deploy. Deshalb vor jedem Commit `npx tsc --noEmit` und
 `npm run lint` von Hand. Bewusst so, damit ein Lint-Fund kein Deploy blockiert; wer
-es hart will, dreht die beiden Flags in `next.config.ts` um.
+es hart will, dreht das Flag in `next.config.ts` um.
 
 Nicht `npm run build` bei laufendem Dev-Server — beide schreiben nach `.next/`.
 Sieht die Seite plötzlich ungestylt aus, ist das fast immer diese Kollision:

@@ -1,18 +1,15 @@
-import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
-const require = createRequire(import.meta.url);
-const reactPath = path.dirname(require.resolve("react/package.json"));
-const reactDomPath = path.dirname(require.resolve("react-dom/package.json"));
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: projectRoot,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  // Next 16 schreibt sonst bei jedem `next dev` eine `AGENTS.md` ins Projekt.
+  // Das Projekt-Gedächtnis ist CLAUDE.md.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -176,17 +173,6 @@ const nextConfig: NextConfig = {
   // beide Formen liefern 200 mit identischem HTML, es entsteht also keine tote
   // URL. Wer hier etwas ändert, prüft genau das nach.
   skipTrailingSlashRedirect: true,
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.resolve = config.resolve || {};
-      config.resolve.alias = {
-        ...(config.resolve.alias || {}),
-        react: reactPath,
-        "react-dom": reactDomPath,
-      };
-    }
-    return config;
-  },
 };
 
 export default nextConfig;

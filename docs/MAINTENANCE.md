@@ -110,8 +110,8 @@ Erst wieder eintragen, wenn tatsächlich eine externe Quelle dazukommt.
    ```sh
    npx tsc --noEmit && npm run build && npm run start
    ```
-   `npx tsc --noEmit` ist Pflicht: `next.config.ts` setzt `ignoreBuildErrors` **und**
-   `ignoreDuringBuilds`, der Build ist also auch mit Typfehlern grün.
+   `npx tsc --noEmit` ist Pflicht: `next.config.ts` setzt `ignoreBuildErrors`,
+   der Build ist also auch mit Typfehlern grün.
 3. Env-Var auf Vercel geändert? → **Redeploy** nötig (NEXT_PUBLIC ist build-time).
 4. Status der Deployments: GitHub → Deployments, oder Vercel-Dashboard.
 

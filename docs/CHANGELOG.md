@@ -11,6 +11,11 @@ zum Nachschlagen, nicht als Arbeitsanweisung.
 
 ---
 
+- **Erledigt 27.12.2026, Next 16:**
+  - **Next 15.5.31 → 16.5.3**, ESLint 8 → 9 mit Flat Config (`eslint.config.mjs` ersetzt `.eslintrc.json`). Build jetzt mit Turbopack; `webpack()`-Alias und `eslint`-Schlüssel in `next.config.ts` entfernt. `npm audit`: 0 Meldungen.
+  - Projektname in `package.json`: `make-c-website` (wie auf GitHub und Vercel).
+  - **Geprüft:** `tsc`, `lint` grün. Gegen Next 15 verglichen: 27 Adressen (Seiten, Alt-URLs, robots, Sitemap, OG, Bildoptimierung) mit gleichem Status, Ziel und Typ, Metadaten auf vier Seiten gleich, PostHog-Eigenschaften identisch. E2E 56/56 (`verify-anchor` einzeln); unter Last flattert einzig der Direktsprung zu `#contact` wie zuvor (je 18 Läufe Next 15/16, gleiche Streuung).
+
 - **Erledigt 27.12.2026, Nachtrag (Leistungen unsichtbar, Updates, Handy, Ladezeit):**
   - **Behoben (war live):** Die Leistungen auf der Startseite blieben in Fenstern unter 817 px Höhe (bei 1440 px Breite; 1512 px: 839) komplett leer, live nachgestellt bei 1440×780. Ursache `amount: 0.25` in `MotionSection`, jetzt `"some"`. Betroffen waren im Querformat und auf kleinen Handys auch FAQ, „Was wir konkret machen" und der Video-Check. Neuer Check `F-sektionen-flaches-fenster`.
   - **Updates innerhalb der Hauptversionen:** Next 15.5.15 → 15.5.31, React 19.2.5 → 19.3.1, posthog-js 1.430.2 → 1.467.13, lenis 1.3.16 → 1.3.32. `npm audit` 18 → 2. Preis: First Load JS 103 → 113 kB.
