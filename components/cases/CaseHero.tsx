@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionStyle } from "framer-motion";
@@ -35,7 +35,6 @@ const ANGEKOMMEN = 0.83;
  */
 export function CaseHero({ item, hero, loop }: CaseHeroProps) {
   const ref = useRef<HTMLElement>(null);
-  const [laeuft, setLaeuft] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70px", "end end"] });
   const p = useTransform(scrollYProgress, [0, ANGEKOMMEN], [0, 1]);
   const bild = useTransform(p, (v) => (v >= 1 ? "hidden" : "visible"));
@@ -67,8 +66,7 @@ export function CaseHero({ item, hero, loop }: CaseHeroProps) {
               {loop && (
                 <LazyVideo
                   src={loop}
-                  onPlaying={() => setLaeuft(true)}
-                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${laeuft ? "opacity-100" : "opacity-0"}`}
+                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
                 />
               )}
               <div className="case-schleier pointer-events-none absolute inset-0 bg-gradient-to-t from-makec-dark via-makec-dark/45 to-transparent" />

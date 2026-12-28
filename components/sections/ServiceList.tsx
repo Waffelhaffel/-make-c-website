@@ -109,11 +109,22 @@ export function ServiceList({ services }: ServiceListProps) {
                       `image` bleibt als Rückfall für eine Leistung ohne Loop. */}
                   <div className="relative aspect-[730/462] overflow-hidden bg-black/20">
                     {loopVideo ? (
-                      <LazyVideo
-                        src={loopVideo}
-                        poster={loopPoster(loopVideo)}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      />
+                      <>
+                        {/* Standbild als eigenes Bild statt als `poster`: ein Poster
+                            lädt der Browser sofort, auch weit unter dem Falz. Alle
+                            sieben kamen so vor dem Kopf-Video dran (28.12.2026). */}
+                        <Image
+                          src={loopPoster(loopVideo)}
+                          alt=""
+                          fill
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          sizes="(min-width: 768px) 50vw, 100vw"
+                        />
+                        <LazyVideo
+                          src={loopVideo}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      </>
                     ) : (
                       service.image && (
                         <Image

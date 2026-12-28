@@ -118,22 +118,26 @@ export function CaseNumbers({ numbers }: Pick<CasePage, "numbers">) {
       <MotionSection className="bg-makec-blue py-20 md:py-32">
         <dl
           style={{ "--n": laenge } as CSSProperties}
-          className={`${RAHMEN} grid gap-x-6 gap-y-14 ${vier ? "grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}
+          className={`${RAHMEN} grid grid-cols-1 gap-y-6 md:gap-x-6 md:gap-y-14 ${vier ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}
         >
           {numbers.map((n) => (
-            <div key={n.label} className="flex flex-col">
-              <dt className="order-2 mt-3 font-garamond text-[clamp(1.375rem,1.1rem+1vw,2.25rem)] font-semibold italic leading-[1.05] text-white">
+            // Handy: Zeile mit Linie, Zahl links, Beschriftung rechts. Ab md eine Spalte je Zahl.
+            <div
+              key={n.label}
+              className="flex items-end justify-between gap-4 border-t border-white/30 pt-6 md:flex-col md:items-start md:justify-start md:gap-0 md:border-0 md:pt-0"
+            >
+              <dt className="order-2 text-right font-garamond text-[clamp(1.375rem,1.1rem+1vw,2.25rem)] font-semibold italic leading-[1.05] text-white md:mt-3 md:text-left">
                 {n.label}
               </dt>
               <dd className="order-1 font-gotham font-bold text-white">
                 {vorzeile && (
-                  <span className="block min-h-[1.5em] text-meta font-normal text-white/75">{n.before}</span>
+                  <span className="block text-meta font-normal text-white/75 md:min-h-[1.5em]">{n.before}</span>
                 )}{" "}
                 <span
-                  className={`block pr-[0.1em] italic leading-[0.95] tracking-[-0.06em] ${
+                  className={`block pr-[0.1em] text-[min(74vw/var(--n),4.5rem)] italic leading-[0.95] tracking-[-0.06em] ${
                     vier
-                      ? "text-[min(66vw/var(--n),5.5rem)] lg:text-[min(35vw/var(--n),7rem)]"
-                      : "text-[min(120vw/var(--n),5.5rem)] md:text-[min(44vw/var(--n),8rem)]"
+                      ? "md:text-[min(66vw/var(--n),5.5rem)] lg:text-[min(35vw/var(--n),7rem)]"
+                      : "md:text-[min(44vw/var(--n),8rem)]"
                   }`}
                 >
                   <CountUp value={n.value} />
@@ -143,7 +147,7 @@ export function CaseNumbers({ numbers }: Pick<CasePage, "numbers">) {
           ))}
         </dl>
       </MotionSection>
-      <Swoosh className="relative z-10 mx-auto -mt-7 w-[clamp(12rem,25vw,30.5rem)] text-white" />
+      <Swoosh className="relative z-10 mx-auto -mb-5 -translate-y-1/2 w-[clamp(12rem,25vw,30.5rem)] text-white" />
     </div>
   );
 }

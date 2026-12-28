@@ -23,7 +23,7 @@ export function HeaderClient({ settings }: HeaderClientProps) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
-  const firstNavLinkRef = useRef<HTMLAnchorElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   // Escape schließt das Menü, Fokus kehrt zum Toggle zurück
   useEffect(() => {
@@ -38,9 +38,10 @@ export function HeaderClient({ settings }: HeaderClientProps) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
-  // Fokus beim Öffnen auf den ersten Menüpunkt
+  // Fokus beim Öffnen auf das Menü selbst, nicht auf den ersten Punkt: Safari malt
+  // sonst einen Rahmen um „Approach". Die Tab-Taste landet trotzdem zuerst dort.
   useEffect(() => {
-    if (isOpen) firstNavLinkRef.current?.focus();
+    if (isOpen) overlayRef.current?.focus({ preventScroll: true });
   }, [isOpen]);
 
   const getNavHref = (href: string) => {
@@ -115,6 +116,8 @@ export function HeaderClient({ settings }: HeaderClientProps) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={overlayRef}
+            tabIndex={-1}
             id="site-menu-overlay"
             role="dialog"
             aria-modal="true"
@@ -123,7 +126,7 @@ export function HeaderClient({ settings }: HeaderClientProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 bg-makec-dark z-[9999] flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.5)] h-[100dvh] w-screen overflow-y-auto"
+            className="fixed inset-0 outline-none bg-makec-dark z-[9999] flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.5)] h-[100dvh] w-screen overflow-y-auto"
           >
             <div className="absolute inset-0 bg-makec-dark z-[-2]" />
             {/* Kein eigenes Noise-Overlay: public/noise.svg existiert nicht mehr
@@ -141,7 +144,6 @@ export function HeaderClient({ settings }: HeaderClientProps) {
                     transition={{ delay: 0.1 + i * 0.05, duration: 0.5 }}
                   >
                     <Link
-                      ref={i === 0 ? firstNavLinkRef : undefined}
                       href={getNavHref(link.href)}
                       scroll
                       onClick={() => setIsOpen(false)}

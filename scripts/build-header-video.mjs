@@ -2,11 +2,13 @@
  * Baut das Hero-Video der Startseite für den Web-Einsatz.
  *
  *   node scripts/build-header-video.mjs
+ *   node scripts/build-header-video.mjs --handy   nur die zwei Hochformat-Fassungen
  *
  * Quelle:  assets/masters/header/Makec_Web_Header.mp4   (gitignored, siehe .gitignore)
  * Ziel:    public/header-video-av1.mp4      AV1   1920×1080  — Chrome, Edge, Firefox
  *          public/header-video-hevc.mp4     HEVC  1920×1080  — Safari (macOS/iOS)
  *          public/header-video.mp4          H.264 1600×900   — universeller Fallback
+ *          public/header-video-handy-{av1,hevc}.mp4  608×1080 — Handys im Hochformat
  *          public/header-video-poster.webp  erstes Bild
  *
  * ── Warum drei Dateien ──────────────────────────────────────────────────────
@@ -70,6 +72,10 @@ const ffmpeg = (args) =>
     stdio: ["ignore", "ignore", "inherit"],
   });
 
+/** Mit `--handy` bleiben Querformat-Dateien und Poster unangetastet. */
+const nurHandy = process.argv.includes("--handy");
+const gross = nurHandy ? () => {} : ffmpeg;
+
 const ffprobe = (args) =>
   execFileSync("ffprobe", ["-v", "error", ...args]).toString().trim();
 
@@ -85,7 +91,7 @@ const quelle = fs.statSync(SRC).size;
 // preset 4 ist der Punkt, an dem mehr Rechenzeit kaum noch Bytes spart.
 const av1 = path.join(OUT, "header-video-av1.mp4");
 console.log("AV1  … (dauert ein paar Minuten)");
-ffmpeg([
+gross([
   "-i", SRC,
   "-an",
   "-c:v", "libsvtav1", "-crf", "47", "-preset", "4", "-g", "125",
@@ -97,7 +103,7 @@ ffmpeg([
 // ── HEVC (Safari; Hardware-Dekoder in jedem Apple-Gerät ab ca. 2015) ──────────
 const hevc = path.join(OUT, "header-video-hevc.mp4");
 console.log("HEVC …");
-ffmpeg([
+gross([
   "-i", SRC,
   "-an",
   "-c:v", "libx265", "-preset", "slow", "-crf", "34",
@@ -122,8 +128,8 @@ const h264Basis = [
   // Unterschied von 5 % ist bei diesem Material nicht zu sehen.
   "-b:v", "1050k",
 ];
-ffmpeg([...h264Basis, "-pass", "1", "-passlogfile", passlog, "-f", "null", "/dev/null"]);
-ffmpeg([
+gross([...h264Basis, "-pass", "1", "-passlogfile", passlog, "-f", "null", "/dev/null"]);
+gross([
   ...h264Basis,
   "-maxrate", "1800k", "-bufsize", "3000k",
   "-pass", "2", "-passlogfile", passlog,
@@ -142,6 +148,7 @@ for (const rest of [`${passlog}-0.log`, `${passlog}-0.log.mbtree`]) {
 // gebaut. Deshalb PNG über die Pipe und die Umwandlung mit sharp.
 const poster = path.join(OUT, "header-video-poster.webp");
 console.log("Poster …");
+if (!nurHandy) {
 const png = execFileSync(
   "ffmpeg",
   ["-y", "-v", "error", "-i", SRC, "-frames:v", "1",
@@ -149,13 +156,38 @@ const png = execFileSync(
   { stdio: ["ignore", "pipe", "inherit"], maxBuffer: 64 * 1024 * 1024 }
 );
 await sharp(png).webp({ quality: 72 }).toFile(poster);
+}
+
+// ── Handy (Hochformat) ───────────────────────────────────────────────────────
+// Ein Handy zeigt vom Querformat nur einen schmalen Streifen in der Mitte und
+// lud trotzdem alles. Hier steht genau dieser Streifen: gleiche Höhe, gleiche
+// Qualitätsstufen, weniger als die halbe Datenmenge. Das Poster passt für beide,
+// `object-cover` schneidet es an derselben Stelle zu. Kein H.264: was weder AV1
+// noch HEVC kann, bekommt weiter die Querformat-Datei.
+const HANDY = ["-i", SRC, "-an", "-vf", "crop=608:1080"];
+const handyAv1 = path.join(OUT, "header-video-handy-av1.mp4");
+const handyHevc = path.join(OUT, "header-video-handy-hevc.mp4");
+console.log("Handy-Fassungen …");
+ffmpeg([
+  ...HANDY,
+  "-c:v", "libsvtav1", "-crf", "47", "-preset", "4", "-g", "125",
+  "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+  handyAv1,
+]);
+ffmpeg([
+  ...HANDY,
+  "-c:v", "libx265", "-preset", "slow", "-crf", "34",
+  "-pix_fmt", "yuv420p", "-tag:v", "hvc1", "-x265-params", "log-level=error",
+  "-movflags", "+faststart",
+  handyHevc,
+]);
 
 // ── Bericht ──────────────────────────────────────────────────────────────────
 const mb = (b) => (b / 1048576).toFixed(2);
 console.log(`\nQuelle: ${mb(quelle)} MB, ${dauer.toFixed(2)} s\n`);
 console.log("Datei                        Maße        MB     kbit/s  codecs= für <source>");
 
-for (const datei of [av1, hevc, h264]) {
+for (const datei of [handyAv1, handyHevc, av1, hevc, h264]) {
   const { streams: [s] } = JSON.parse(
     ffprobe([
       "-select_streams", "v:0",

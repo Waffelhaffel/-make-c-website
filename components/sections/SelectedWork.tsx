@@ -102,7 +102,7 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
       </div>
 
       {/* Swoosh auf der Unterkante des Grids (Figma 45:28) */}
-      <Swoosh className="relative z-10 mx-auto -mt-7 w-[clamp(12rem,25vw,30.5rem)] text-white" />
+      <Swoosh className="relative z-10 mx-auto -mb-5 -translate-y-1/2 w-[clamp(12rem,25vw,30.5rem)] text-white" />
 
       {/* Eckige Box-Variante seit 13.08.2026 (User-Vorgabe) — vorher der weiße
           Pill-Button aus Figma 51:4. Sitzt auf `bg-makec-dark`, also genau dem

@@ -9,17 +9,19 @@ type LazyVideoProps = {
    * Standbild, das bis zum Start des Videos steht. Wichtig, weil `preload="none"`
    * bis zum Eintritt in den Viewport **gar nichts** lädt — ohne Poster ist der
    * Rahmen bis dahin eine schwarze Fläche.
+   * ⚠️ Der Browser lädt es sofort, auch weit unter dem Falz. Dort besser ein
+   * `next/image` darunterlegen und `poster` weglassen: dann bleibt das Video
+   * unsichtbar, bis das erste Bild läuft (Safari malt es sonst so lange schwarz).
    */
   poster?: string;
-  /** Meldet das erste laufende Bild — zum weichen Einblenden über einem Standbild. */
-  onPlaying?: () => void;
 };
 
 // Autoplay-Loop-Video, das erst kurz vor Erreichen des Viewports lädt und
 // außerhalb pausiert — verhindert, dass alle Loops die initiale Ladezeit fressen.
-export function LazyVideo({ src, className, poster, onPlaying }: LazyVideoProps) {
+export function LazyVideo({ src, className, poster }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [laeuft, setLaeuft] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -57,7 +59,8 @@ export function LazyVideo({ src, className, poster, onPlaying }: LazyVideoProps)
       loop
       playsInline
       preload="none"
-      onPlaying={onPlaying}
+      onPlaying={() => setLaeuft(true)}
+      style={poster || laeuft ? undefined : { opacity: 0 }}
       className={className}
     />
   );

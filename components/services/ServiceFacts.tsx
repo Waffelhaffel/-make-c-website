@@ -70,7 +70,7 @@ export function ServiceFacts({ facts, audience = [] }: ServiceFactsProps) {
         </div>
       </MotionSection>
       {/* Swoosh auf der Unterkante blau → dunkel */}
-      <Swoosh className="relative z-10 mx-auto -mt-7 w-[clamp(12rem,25vw,30.5rem)] text-white" />
+      <Swoosh className="relative z-10 mx-auto -mb-5 -translate-y-1/2 w-[clamp(12rem,25vw,30.5rem)] text-white" />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 // Handgezeichneter Swoosh als Section-Trenner (aus Figma exportiert, Node 25:17).
 // Farbe über `currentColor` steuerbar (z.B. className="text-white w-64").
+// ⚠️ Auf eine Kante immer per `-translate-y-1/2` setzen, nie per festem Margin: die Höhe
+// hängt an der Breite (21 px auf dem Handy, 54 am großen Schirm).
 export function Swoosh({ className = "" }: { className?: string }) {
   return (
     <svg

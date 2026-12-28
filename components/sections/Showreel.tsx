@@ -150,17 +150,18 @@ export function Showreel({ data }: ShowreelProps) {
                         stehen. Bis 13.08.2026 waren es unter md feste 96 px —
                         in einem Player, der bei 390 px Viewport nur 192 px hoch
                         ist, also die halbe Bildhöhe (Desktop: 20 %). Der clamp
-                        trifft bei 768 px genau die 10,4vw der md-Regel (79,9 px),
+                        trifft bei 768 px genau die 8,3vw der md-Regel (63,7 px),
                         der Übergang an der Kante ist deshalb stufenlos.
-                        Untergrenze 3rem = 48 px: darunter wäre das Ziel für den
-                        Daumen zu klein. */}
+                        Der ganze Player ist der Knopf, der Kreis darf also kleiner
+                        sein als ein Daumen. Am 28.12.2026 um rund ein Fünftel
+                        verkleinert (User-Wunsch). */}
                     <motion.div
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-[clamp(3rem,14vw,5rem)] h-[clamp(3rem,14vw,5rem)] md:w-[10.4vw] md:h-[10.4vw] md:max-w-[200px] md:max-h-[200px] rounded-full bg-white flex items-center justify-center shadow-lg"
+                      className="w-[clamp(2.5rem,11vw,4rem)] h-[clamp(2.5rem,11vw,4rem)] md:w-[8.3vw] md:h-[8.3vw] md:max-w-[160px] md:max-h-[160px] rounded-full bg-white flex items-center justify-center shadow-lg"
                     >
-                      {/* ~35 % des Kreises, wie auf Desktop (3,5 von 10,4vw) */}
-                      <Play className="text-makec-dark ml-1 w-[clamp(1.125rem,4.9vw,1.75rem)] h-[clamp(1.125rem,4.9vw,1.75rem)] md:w-[3.5vw] md:h-[3.5vw] md:max-w-16 md:max-h-16" fill="currentColor" />
+                      {/* ~35 % des Kreises, wie auf Desktop (2,8 von 8,3vw) */}
+                      <Play className="text-makec-dark ml-0.5 md:ml-1 w-[clamp(0.875rem,3.85vw,1.4rem)] h-[clamp(0.875rem,3.85vw,1.4rem)] md:w-[2.8vw] md:h-[2.8vw] md:max-w-[3.25rem] md:max-h-[3.25rem]" fill="currentColor" />
                     </motion.div>
 
                     {/* mt-3 statt mt-5 auf Mobil: Kreis + Abstand + Zeile füllten

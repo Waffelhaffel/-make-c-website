@@ -47,6 +47,13 @@ const cycleLetter = {
   exit: { y: "-100%", opacity: 0, transition: { duration: 0.35, ease: [0.55, 0, 1, 0.45] as const } },
 };
 
+/** Handys im Hochformat bekommen eine eigene, schmale Fassung des Videos. */
+const HANDY = "(max-width: 599px) and (orientation: portrait)";
+
+/** Luft um jeden Buchstaben: Safari schneidet kursive Überhänge sonst am Kasten ab,
+ *  solange er sich bewegt. Padding und Margin heben sich auf, die Position bleibt. */
+const LETTER = "inline-block -mx-[0.12em] px-[0.12em]";
+
 export function Hero({ data }: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -87,6 +94,15 @@ export function Hero({ data }: HeroProps) {
     for (const event of events) window.addEventListener(event, start, { passive: true });
     start();
     return cleanup;
+  }, []);
+
+  // Der Browser wählt die Quelle nur einmal. Wer das Handy dreht, bekäme sonst den
+  // schmalen Streifen auf die ganze Breite gezogen; `load()` lässt neu wählen.
+  useEffect(() => {
+    const handy = window.matchMedia(HANDY);
+    const neuWaehlen = () => videoRef.current?.load();
+    handy.addEventListener("change", neuWaehlen);
+    return () => handy.removeEventListener("change", neuWaehlen);
   }, []);
 
   const skewValue = useTransform(scrollY, [0, 1000], [0, -15]);
@@ -141,8 +157,11 @@ export function Hero({ data }: HeroProps) {
     <section ref={containerRef} className="relative">
       <div className="relative min-h-screen flex flex-col pt-[70px] pb-8 px-6 md:px-10 xl:px-[70px] justify-between overflow-hidden">
         <div className="absolute inset-0 z-0 overflow-hidden">
-          {/* Drei Fassungen desselben Videos, geladen wird genau eine: der Browser
-              nimmt die erste Quelle, die er abspielen kann. AV1 (Chrome, Edge,
+          {/* Fünf Fassungen desselben Videos, geladen wird genau eine: der Browser
+              nimmt die erste Quelle, die passt und die er abspielen kann. Zuerst die
+              zwei fürs Handy im Hochformat (608×1080, 1 statt gut 2 MB).
+              ponytail: Chrome, Edge und Firefox vor Version 120 (Ende 2023) kennen
+              `media` hier nicht und zeigen den schmalen Streifen auch am Desktop. AV1 (Chrome, Edge,
               Firefox) ist bei weniger Bytes besser als H.264, HEVC deckt Safari
               ab, H.264 bleibt der Fallback für alles andere.
               ⚠️ Die codecs=-Angaben müssen zu den Dateien passen — stimmt eine
@@ -158,6 +177,8 @@ export function Hero({ data }: HeroProps) {
             playsInline
             preload="auto"
           >
+            <source media={HANDY} src="/header-video-handy-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' />
+            <source media={HANDY} src="/header-video-handy-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.B0"' />
             <source src="/header-video-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
             <source src="/header-video-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"' />
             <source src="/header-video.mp4" type='video/mp4; codecs="avc1.640028"' />
@@ -166,7 +187,9 @@ export function Hero({ data }: HeroProps) {
         </div>
 
         <div className="relative flex-1 flex flex-col justify-center items-start w-full z-10">
-          <motion.div className="w-full" style={{ skewY: smoothSkew }}>
+          {/* Neigt sich beim Scrollen. Auf dem Handy aus (User-Wunsch 28.12.2026): der
+              Winkel hängt an der Position, angehalten steht der Text dort einfach schief. */}
+          <motion.div className="w-full max-md:!transform-none" style={{ skewY: smoothSkew }}>
             <h1 className="font-gotham text-[16vw] sm:text-[13vw] lg:text-[10.5vw] leading-[0.95] font-bold italic tracking-[-0.03em] uppercase text-white flex flex-col">
               {/* Screenreader und Suchmaschinen bekommen den ganzen Satz — sichtbar
                   sind Einzelbuchstaben und ein Wort, das wechselt. */}
@@ -176,7 +199,8 @@ export function Hero({ data }: HeroProps) {
                   .join(" ")}
               </span>
               {lines.map((line, lineIndex) => (
-                <span key={lineIndex} aria-hidden="true" className="block overflow-hidden">
+                /* Rand links nur für die Maske: sonst schneidet sie dem kursiven „A" den Fuß ab. */
+                <span key={lineIndex} aria-hidden="true" className="-ml-[0.06em] block overflow-hidden pl-[0.06em]">
                   {line.rotates && slot !== null ? (
                     // Ohne `initial`-Animation beim ersten Mal: das erste Wort
                     // steht schon (Übergabe vom Intro). `mode="wait"`: erst raus,
@@ -191,7 +215,7 @@ export function Hero({ data }: HeroProps) {
                         className="flex pr-[0.1em]"
                       >
                         {letters(rotation[slot]).map((char, charIndex) => (
-                          <motion.span key={charIndex} variants={cycleLetter} className="inline-block">
+                          <motion.span key={charIndex} variants={cycleLetter} className={LETTER}>
                             {char}
                           </motion.span>
                         ))}
@@ -203,7 +227,7 @@ export function Hero({ data }: HeroProps) {
                       {letters(line.text).map((char, charIndex) => (
                         <span
                           key={charIndex}
-                          className="inline-block [--von-y:100px]"
+                          className={`${LETTER} [--von-y:100px]`}
                           style={{
                             animation: `hero-in ${INTRO_DURATION}s ${INTRO_EASE_CSS} ${letterDelay(lineIndex, charIndex).toFixed(2)}s both`,
                           }}
@@ -231,7 +255,7 @@ export function Hero({ data }: HeroProps) {
       </div>
 
       {/* Swoosh sitzt wie im Figma auf der Unterkante des Videos (halb drüber, halb drunter) */}
-      <Swoosh className="relative z-10 mx-auto -mt-7 w-[clamp(12rem,25vw,30.5rem)] text-white" />
+      <Swoosh className="relative z-10 mx-auto -mb-5 -translate-y-1/2 w-[clamp(12rem,25vw,30.5rem)] text-white" />
     </section>
   );
 }

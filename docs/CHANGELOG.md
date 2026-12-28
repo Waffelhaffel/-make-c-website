@@ -11,6 +11,14 @@ zum Nachschlagen, nicht als Arbeitsanweisung.
 
 ---
 
+- **Erledigt 28.12.2026 (Handy-Korrekturen nach User-Sichtung):**
+  - Zahlenblock der Case-Seiten: unter `md` jetzt eine Zeile je Zahl mit Linie, Zahl links, Beschriftung rechts (vorher alles links, rechts leer). Bei 320–767 px auf allen sieben Seiten mit Zahlen gemessen, kein Überlauf.
+  - Welle an der Unterkante saß auf dem Handy über statt auf der Kante, weil `-mt-7` ein fester Wert ist, die Höhe der Welle aber mit der Breite wächst. Jetzt `-translate-y-1/2`, an allen vier Stellen (`Hero`, `SelectedWork`, `ServiceFacts`, `CaseNumbers`), bei 320–1920 px mittig auf der Kante.
+  - Menü: beim Öffnen geht der Fokus auf das Menü selbst statt auf „Approach" — Safari malte dort einen blauen Rahmen. Tab und Escape verhalten sich wie vorher.
+  - Kopf der Startseite: die Neigung beim Scrollen (`skewY`, bis 15°) ist unter `md` aus. Sie hängt an der Scrollposition, nicht am Tempo; wer anhielt, sah schiefen Text. Desktop unverändert. Dazu schnitt die Maske dem kursiven „A" von „Agentur" links den Fuß ab, behoben mit `-ml`/`pl` 0,06em.
+  - Showreel: Play-Kreis rund ein Fünftel kleiner (390 px: 55 → 43 px, 1440 px: 150 → 120 px). Klickfläche ist unverändert der ganze Player.
+  - Kopf-Video startet auf dem Handy früher: eigene Hochformat-Fassung (608×1080, rund 1 statt gut 2 MB, SSIM 0,969/0,977 gegen 0,972/0,977 beim bisherigen Ausschnitt), und die sieben Standbilder der Leistungs-Kacheln laden erst beim Näherkommen (`next/image` statt `poster`). Start des Videos, Chrome 390 px, gedrosselt, vorher → nachher: WLAN 0,35 → 0,27 s, 4G 1,06 → 0,83 s, langsames 4G 5,5 → 4,0 s.
+  - Dabei in iPhone-Safari gefunden und behoben: ein Loop ohne `poster` ist dort schwarz, bis das erste Bild läuft (`LazyVideo` blendet jetzt erst dann ein, die eigene Lösung in `CaseHero` ist entfallen), und Safari schnitt den kursiven Buchstaben der H1 die Überhänge ab, solange sie animiert sind (`LETTER` in `Hero.tsx`).
 - **Erledigt 28.12.2026 (17 Case-Seiten):**
   - **Neu `/work/<slug>`** für die sechs Startseiten-Cases und elf weitere. Aufbau: bildfüllender Kopf, der beim Scrollen zum Video-Rahmen schrumpft; Eckdaten und aufleuchtender Einstiegstext; blauer Zahlenblock (7 Cases); Text und Bilder im Wechsel; weitere Videos; Credits als Abspann; zwei weitere Cases; Kontakt. Die Kachel wächst beim Klick zum Kopfbild. Texte unverändert aus `cases.ts`.
   - **Kacheln** auf Startseite, `/work` und Leistungsseiten verlinken bei diesen 17 auf die Seite, die übrigen 17 öffnen weiter das Fenster. `/portfolio/<slug>` und `?case=<slug>` führen auf die Seite.
