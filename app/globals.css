@@ -70,6 +70,185 @@ body {
   }
 }
 
+/* ── Case-Seiten (/work/<slug>) ─────────────────────────────────────────────
+   Kopf: das Bild füllt den Schirm und schrumpft beim Scrollen exakt auf den
+   Rahmen des Videos dahinter. `--p` (0 → 1), `--bild` und `--titel` schreibt
+   CaseHero.tsx. Ohne Bewegung oder in sehr flachen Fenstern (Handy quer) bleibt
+   alles untereinander stehen — das ist der Grundzustand, das Anheften kommt nur
+   in der Media-Query dazu. */
+.case-hero {
+  /* 70px = Höhe der Kopfleiste (HeaderClient.tsx) */
+  --stage: calc(100svh - 70px);
+  /* Unter dem Rahmen steht der Datenschutz-Hinweis, dafür bleibt Platz. */
+  --w: min(92vw, 1180px, calc((var(--stage) - 130px) * 16 / 9));
+  --h: calc(var(--w) * 9 / 16);
+  --oben: calc((var(--stage) - var(--h) - 4.5rem) / 2);
+  position: relative;
+  margin-top: 70px;
+}
+.case-media {
+  position: relative;
+  height: var(--stage);
+}
+.case-title {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--stage);
+}
+.case-player {
+  position: relative;
+  width: min(92vw, 1180px);
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+.case-anker {
+  position: absolute;
+  top: var(--stage);
+}
+.case-schein {
+  position: absolute;
+  inset: -4% -6%;
+  width: 112%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(70px) saturate(1.5);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.case-schild {
+  display: none;
+}
+.case-drift {
+  transform: scale(1.02);
+}
+
+@keyframes case-zoom {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 481px) {
+  .case-hero {
+    height: calc(var(--stage) * 2.2);
+  }
+  /* Landet mit den 84 px scroll-padding genau dort, wo --p = 1 erreicht ist. */
+  .case-anker {
+    top: calc(var(--stage) + 14px);
+  }
+  .case-stage {
+    position: sticky;
+    top: 70px;
+    height: var(--stage);
+    overflow: clip;
+  }
+  .case-media {
+    position: absolute;
+    z-index: 10;
+    left: calc(var(--p) * (100% - var(--w)) / 2);
+    top: calc(var(--p) * var(--oben));
+    width: calc(100% - var(--p) * (100% - var(--w)));
+    height: calc(var(--stage) - var(--p) * (var(--stage) - var(--h)));
+    overflow: hidden;
+    border-radius: calc(var(--p) * 8px);
+    visibility: var(--bild);
+    /* Erst auf den letzten Prozent weich an das Standbild des Videos übergeben. */
+    opacity: calc((1 - var(--p)) * 14);
+  }
+  .case-schleier {
+    opacity: calc(1 - var(--p) * 1.6);
+  }
+  .case-title {
+    z-index: 20;
+    visibility: var(--titel);
+    opacity: calc(1 - var(--p) * 1.8);
+  }
+  .case-links {
+    transform: translateX(calc(var(--p) * -45vw));
+  }
+  .case-rechts {
+    transform: translateX(calc(var(--p) * 45vw));
+  }
+  .case-player {
+    position: absolute;
+    left: calc((100% - var(--w)) / 2);
+    top: var(--oben);
+    width: var(--w);
+    margin: 0;
+    padding: 0;
+    /* Ganz oben unsichtbar, sonst schimmert er beim Seitenwechsel durch.
+       Nicht `visibility`: der Play-Knopf muss per Tab erreichbar bleiben. */
+    opacity: calc(var(--p) * 1000);
+  }
+  .case-schein {
+    opacity: calc(var(--p) * 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (max-width: 767px) {
+  .case-schild {
+    display: block;
+    position: absolute;
+    inset: auto 0 calc(100% + 1.5rem);
+    opacity: calc(var(--p) * 3 - 2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Kinder leuchten nacheinander auf: --t = Scroll-Fortschritt des Blocks,
+     --i = Stelle des Kindes darin (0–1). */
+  .case-lit > * {
+    opacity: clamp(0.2, (var(--t) * 1.15 - var(--i)) * 8, 1);
+  }
+  .case-drift {
+    transform: translateY(calc((var(--t) - 0.5) * -12%)) scale(1.14);
+  }
+}
+
+/* Übergang Kachel → Case-Seite (CaseMorph in CaseOpener.tsx) */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Der Titel ist eine eigene Ebene über dem wachsenden Bild, sonst verdeckt es ihn
+   bis zum letzten Moment. */
+.case-title {
+  view-transition-name: case-title;
+}
+::view-transition-group(case-title) {
+  z-index: 10;
+}
+::view-transition-group(.case-morph) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.15, 1);
+}
+::view-transition-image-pair(.case-morph) {
+  overflow: clip;
+}
+::view-transition-old(.case-morph),
+::view-transition-new(.case-morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Logo-Banner: Endlos-Marquee.
    Die Dauer steht am Element (`animate-[marquee_80s_…]` in LogoBanner.tsx) und
    gehört zur Länge der Liste: sie ergibt zusammen mit der Gesamtbreite die

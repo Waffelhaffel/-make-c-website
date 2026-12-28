@@ -7,6 +7,7 @@ import Image from "next/image";
 import type { CaseStudy } from "@/lib/content/types";
 import { WORK_CATEGORIES } from "@/lib/content/workCategories";
 import { CaseModal } from "@/components/work/CaseModal";
+import { CaseMorph, CaseOpener } from "@/components/work/CaseOpener";
 import { useCaseModal } from "@/components/work/useCaseModal";
 
 type WorkGridProps = {
@@ -106,25 +107,26 @@ export function WorkGrid({ caseStudies }: WorkGridProps) {
             }}
             className="group relative"
           >
-            <button
-              type="button"
-              onClick={() => openCase(item)}
-              data-cursor="VIEW"
+            <CaseOpener
+              item={item}
+              onOpen={openCase}
               className="block w-full text-left aspect-[4/5] bg-white/5 border border-white/5 rounded-sm overflow-hidden relative"
             >
               {/* Die erste Reihe stellt den LCP: `priority` erzeugt dafür ein
                   <link rel="preload"> im <head>. Die übrigen Kacheln laden
                   nativ per loading="lazy" — nicht "erst nach der Hydration",
                   wie hier früher stand. */}
-              <Image
-                src={item.image.src}
-                alt={item.image.alt || item.client}
-                fill
-                priority={i < 4}
-                style={{ objectPosition: item.imagePosition }}
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              />
+              <CaseMorph slug={item.slug}>
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt || item.client}
+                  fill
+                  priority={i < 4}
+                  style={{ objectPosition: item.imagePosition }}
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                />
+              </CaseMorph>
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
               {/* `right-0`: ohne rechte Kante ist der Kasten so breit wie sein
                   längster Text und schiebt ihn aus der Kachel — bei zwei Spalten
@@ -160,7 +162,7 @@ export function WorkGrid({ caseStudies }: WorkGridProps) {
                   {item.project}
                 </h2>
               </div>
-            </button>
+            </CaseOpener>
           </motion.div>
         ))}
       </div>

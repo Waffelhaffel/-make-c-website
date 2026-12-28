@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { CASE_PAGE_SLUGS, casePagePath } from "@/lib/content/casePages";
 import { SERVICE_PAGE_SLUGS, servicePagePath } from "@/lib/leistungen";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -51,5 +52,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticEntries, ...serviceEntries];
+  const caseEntries: MetadataRoute.Sitemap = CASE_PAGE_SLUGS.map((slug) => ({
+    url: absoluteUrl(casePagePath(slug)),
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...serviceEntries, ...caseEntries];
 }

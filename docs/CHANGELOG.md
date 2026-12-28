@@ -11,6 +11,13 @@ zum Nachschlagen, nicht als Arbeitsanweisung.
 
 ---
 
+- **Erledigt 28.12.2026 (17 Case-Seiten):**
+  - **Neu `/work/<slug>`** für die sechs Startseiten-Cases und elf weitere. Aufbau: bildfüllender Kopf, der beim Scrollen zum Video-Rahmen schrumpft; Eckdaten und aufleuchtender Einstiegstext; blauer Zahlenblock (7 Cases); Text und Bilder im Wechsel; weitere Videos; Credits als Abspann; zwei weitere Cases; Kontakt. Die Kachel wächst beim Klick zum Kopfbild. Texte unverändert aus `cases.ts`.
+  - **Kacheln** auf Startseite, `/work` und Leistungsseiten verlinken bei diesen 17 auf die Seite, die übrigen 17 öffnen weiter das Fenster. `/portfolio/<slug>` und `?case=<slug>` führen auf die Seite.
+  - **Für Suchmaschinen:** eigener Titel, Beschreibung, Vorschaubild, `CreativeWork` + Brotkrume je Seite, dazu Sitemap (28 Adressen) und `llms.txt`.
+  - **Material:** 10 Kopf-Videos (`public/work-loops/`, zusammen 5,1 MB, je Seite eines) und 13 Standbilder aus eigenem Material, `scripts/build-case-loops.mjs`.
+  - **Geprüft** (Production-Build, Playwright + System-Chrome): `tsc`, `lint` grün, neue Suite `case-pages.mjs` 11/11: Text aller 17 Seiten wörtlich gleich, 0 fremde Hosts vor dem Play-Klick, 0 Konsolenfehler, kein Textüberlauf bei 320–1440 px. Dabei behoben: „Thermengruppe Josef Wund" und „BarmeniaGothaer" liefen auf Handys in die Jahres-Spalte, „Schwerbehindertenvertretung" bei 320 px über den Rand. Scrollen im Kopf bei 4× CPU-Drossel im Mittel 60 Bilder/s. Dazu iPhone-Safari im Simulator (iPhone 16 Pro, iOS 18.4): Kopf, Übergang, Player und Zahlenblock in Ordnung; behoben wurde die Silbentrennung im Einstiegstext („Passa-giere"), weil Safari `hyphenate-limit-chars` nicht kennt. Nicht geprüft: echte Geräte, Safari am Mac.
+
 - **Erledigt 27.12.2026, Next 16:**
   - **Next 15.5.31 → 16.5.3**, ESLint 8 → 9 mit Flat Config (`eslint.config.mjs` ersetzt `.eslintrc.json`). Build jetzt mit Turbopack; `webpack()`-Alias und `eslint`-Schlüssel in `next.config.ts` entfernt. `npm audit`: 0 Meldungen.
   - Projektname in `package.json`: `make-c-website` (wie auf GitHub und Vercel).

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { PillButton } from "@/components/ui/PillButton";
 import { WorkGrid } from "@/components/work/WorkGrid";
+import { casePagePath, hasCasePage } from "@/lib/content/casePages";
 import { CASES } from "@/lib/content/cases";
 import { breadcrumbGraph, collectionPageGraph, pageMetadata } from "@/lib/seo";
 
@@ -38,6 +39,7 @@ export default function WorkPage() {
           items: caseStudies.map((item) => ({
             name: item.project,
             description: item.summary,
+            path: hasCasePage(item.slug) ? casePagePath(item.slug) : undefined,
           })),
         })}
       />

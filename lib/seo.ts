@@ -316,16 +316,16 @@ export function faqGraph(faq: { question: string; answer: string }[]) {
 /**
  * Übersichtsseite mit einer Liste von Arbeiten (aktuell nur /work).
  *
- * Die Cases tragen bewusst **kein** `url` — seit der Umstellung auf Modals
- * (Commit b890bf9) haben sie keine eigenen Seiten. Ein `url` hier wäre ein
- * Link ins Nichts. `CreativeWork` statt `VideoObject`, weil uns für letzteres
+ * `url` tragen nur die Cases mit eigener Seite (`lib/content/casePages.ts`,
+ * seit 28.12.2026); bei den übrigen, die im Fenster aufgehen, wäre es ein Link
+ * ins Nichts. `CreativeWork` statt `VideoObject`, weil uns für letzteres
  * die Pflichtangaben (`contentUrl`, `uploadDate`) fehlen.
  */
 export function collectionPageGraph(params: {
   name: string;
   description: string;
   path: string;
-  items: { name: string; description?: string }[];
+  items: { name: string; description?: string; path?: string }[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -347,10 +347,26 @@ export function collectionPageGraph(params: {
           "@type": "CreativeWork",
           name: item.name,
           ...(item.description ? { description: item.description } : {}),
+          ...(item.path ? { url: absoluteUrl(item.path) } : {}),
           creator: { "@id": ORGANIZATION_ID },
         },
       })),
     },
+  };
+}
+
+/** Eine Case-Seite. Ohne Datum: `year` ist das Veröffentlichungsjahr der alten Seite. */
+export function caseGraph(params: { name: string; description: string; path: string; image: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${absoluteUrl(params.path)}#case`,
+    name: params.name,
+    description: params.description,
+    url: absoluteUrl(params.path),
+    image: absoluteUrl(params.image),
+    inLanguage: "de-DE",
+    creator: { "@id": ORGANIZATION_ID },
   };
 }
 

@@ -25,7 +25,7 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true }
       const img = t.querySelector("img");
       return {
         tag: t.tagName,
-        klickbar: t.tagName === "BUTTON",
+        klickbar: t.tagName === "A" && t.getAttribute("href").startsWith("/work/"),
         cursor: t.getAttribute("data-cursor"),
         name: t.querySelector("p:last-of-type")?.textContent?.trim() ?? null,
         src: img?.getAttribute("src") ?? null,
@@ -36,30 +36,18 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true }
   const alleKlickbar = grid.length === CONTENT.SELECTED_WORK && grid.every((t) => t.klickbar && t.cursor === "VIEW" && t.geladen);
   check("1-selected-work-kacheln", alleKlickbar, { anzahl: grid.length, nichtKlickbar: grid.filter((t) => !t.klickbar).map((t) => t.name), nichtGeladen: grid.filter((t) => !t.geladen).map((t) => t.src) });
 
-  // 2) Die drei neuen Kacheln öffnen ihr Case-Fenster ---------------------------
-  for (const name of ["BarmeniaGothaer", "FOM Video", "TELEKOM"]) {
-    const idx = grid.findIndex((t) => t.name === name);
-    await p.evaluate((i) => {
-      const sec = document.getElementById("work");
-      [...sec.querySelectorAll(".grid > *")][i].click();
-    }, idx);
-    await sleep(900);
-    const modal = await p.evaluate(() => {
-      const d = document.querySelector('[role="dialog"][aria-modal="true"]');
-      if (!d) return null;
-      const img = d.querySelector("img");
-      return {
-        titel: d.querySelector("h2")?.textContent?.trim() ?? null,
-        meta: d.querySelector("h2 + p")?.textContent?.trim() ?? null,
-        text: d.querySelector("p.whitespace-pre-line")?.textContent?.trim().slice(0, 60) ?? null,
-        bildGeladen: img ? img.naturalWidth > 0 : false,
-        playButton: !!d.querySelector('button[aria-label*="abspielen" i], button[aria-label*="Video" i]'),
-      };
-    });
-    await p.keyboard.press("Escape");
-    await sleep(700);
-    check(`2-modal-${name}`, !!modal && !!modal.titel && modal.bildGeladen, modal);
-  }
+  // 2) Eine Kachel führt auf die Case-Seite, Zurück landet wieder am Raster ------
+  // (die Seiten selbst prüft case-pages.mjs)
+  const vorher = await p.evaluate(() => window.scrollY);
+  // Klick per JS: Playwrights click() scrollt die Kachel vorher selbst zurecht.
+  await p.evaluate(() => document.querySelectorAll("#work .grid > a")[2].click());
+  await p.waitForURL("**/work/*");
+  await sleep(1200);
+  const seite = await p.evaluate(() => ({ pfad: location.pathname, h1: document.querySelector("h1")?.textContent, y: window.scrollY }));
+  await p.goBack();
+  await sleep(1500);
+  const zurueckY = await p.evaluate(() => window.scrollY);
+  check("2-kachel-zur-case-seite", !!seite.h1 && seite.y === 0 && Math.abs(zurueckY - vorher) < 5, { ...seite, vorher, zurueckY });
 
   check("3-konsole-landing", errs.length === 0 && bad.length === 0, { konsole: errs.slice(0, 3), http: bad.slice(0, 3) });
   await ctx.close();
@@ -122,11 +110,11 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true }
   await p.goto(`${BASE}/`, { waitUntil: "networkidle" });
   await p.evaluate(() => document.getElementById("work")?.scrollIntoView());
   await sleep(2000);
-  const n = await p.evaluate(() => document.querySelectorAll('#work .grid > button').length);
-  await p.evaluate(() => document.querySelectorAll('#work .grid > button')[5]?.click());
-  await sleep(1000);
-  const offen = await p.evaluate(() => !!document.querySelector('[role="dialog"][aria-modal="true"]'));
-  check("8-mobile", n === CONTENT.SELECTED_WORK && offen, { klickbareKacheln: n, modalOffen: offen });
+  const n = await p.evaluate(() => document.querySelectorAll('#work .grid > a[href^="/work/"]').length);
+  await p.evaluate(() => document.querySelectorAll("#work .grid > a")[5]?.click());
+  await p.waitForURL("**/work/*").catch(() => {});
+  const pfad = await p.evaluate(() => location.pathname);
+  check("8-mobile", n === CONTENT.SELECTED_WORK && pfad.startsWith("/work/"), { klickbareKacheln: n, pfad });
   await ctx.close();
 }
 

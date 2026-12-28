@@ -6,6 +6,7 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { MixedHeadline } from "@/components/ui/MixedHeadline";
 import { PillButton } from "@/components/ui/PillButton";
 import { CaseModal } from "@/components/work/CaseModal";
+import { CaseMorph, CaseOpener } from "@/components/work/CaseOpener";
 import { useCaseModal } from "@/components/work/useCaseModal";
 import type { CaseStudy } from "@/lib/content/types";
 
@@ -14,8 +15,8 @@ type ServiceCasesProps = {
 };
 
 /**
- * Drei kuratierte Cases am Fuß der Leistungsseite. Nutzt denselben Modal-Stack
- * wie SelectedWork und WorkGrid — kein zweiter Case-Viewer.
+ * Drei kuratierte Cases am Fuß der Leistungsseite. Kachel-Verhalten
+ * (eigene Seite oder Fenster) wie in SelectedWork und WorkGrid über `CaseOpener`.
  */
 export function ServiceCases({ caseStudies }: ServiceCasesProps) {
   const { activeCase, openCase, closeCase } = useCaseModal();
@@ -37,21 +38,22 @@ export function ServiceCases({ caseStudies }: ServiceCasesProps) {
             nach unten (Branded Entertainment 18 px, Partner für Agenturen 36 px). */}
         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((item) => (
-            <button
+            <CaseOpener
               key={item.slug}
-              type="button"
-              onClick={() => openCase(item)}
-              data-cursor="VIEW"
+              item={item}
+              onOpen={openCase}
               className="group relative block w-full text-left"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt || item.client}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                />
+                <CaseMorph slug={item.slug}>
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt || item.client}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  />
+                </CaseMorph>
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70 opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
               </div>
               <div className="mt-4">
@@ -62,7 +64,7 @@ export function ServiceCases({ caseStudies }: ServiceCasesProps) {
                   {item.project}
                 </h3>
               </div>
-            </button>
+            </CaseOpener>
           ))}
         </div>
 

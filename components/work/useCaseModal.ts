@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { casePagePath, hasCasePage } from "@/lib/content/casePages";
 import type { CaseStudy } from "@/lib/content/types";
 
 /**
@@ -45,6 +46,12 @@ export function useCaseModal(deepLinkCases?: CaseStudy[]) {
     if (!deepLinkCases) return;
     const slug = new URLSearchParams(window.location.search).get("case");
     if (!slug) return;
+    // Cases mit eigener Seite: dorthin. Die alten Adressen leiten seit 28.12.2026
+    // direkt um, aber die früheren 308er auf `?case=` liegen noch in Browser-Caches.
+    if (hasCasePage(slug)) {
+      window.location.replace(casePagePath(slug));
+      return;
+    }
     const found = deepLinkCases.find((c) => c.slug === slug);
     // Unbekannter Slug: kein Fenster, aber die Adresse aufräumen. Das ist der
     // Normalfall für die gestrichenen Projekte vor 2022 — sie haben keinen Case

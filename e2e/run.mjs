@@ -22,7 +22,8 @@ const SUITES = [
   ["verify-anchor.mjs", "Deep-Links, Anker aus Menü und Header, /work"],
   ["journey.mjs", "Vor und zurück zwischen Landing und Leistungsseiten"],
   ["leistungen-weg.mjs", "#service-Anker, Brotkrume, Weiterleitung von /leistungen"],
-  ["selected-work.mjs", "Selected-Work-Kacheln, Case-Fenster, Filter, Mobile"],
+  ["selected-work.mjs", "Selected-Work-Kacheln, /work-Raster, Filter, Mobile"],
+  ["case-pages.mjs", "Die Case-Seiten: Text, Datenschutz, Überlauf, Kopf, Weiterleitungen"],
 ];
 
 // Ohne laufenden Server bricht jede Suite mit demselben Fehler ab — einmal

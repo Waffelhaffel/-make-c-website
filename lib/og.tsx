@@ -45,9 +45,17 @@ type OgImageParams = {
    * work." — dort ergäbe er ein „VIDEO/" mitten im Satz.
    */
   slash?: boolean;
+  /** Foto hinter der Schrift als `data:`-URL (JPEG/PNG — Satori kann kein WebP). */
+  background?: string;
 };
 
-export function ogImage({ part1, part2, footer, slash = true }: OgImageParams) {
+export function ogImage({ part1, part2, footer, slash = true, background }: OgImageParams) {
+  // Die Leistungen sind kurze Wortpaare und stehen fest auf 96/116 px. Kunde und
+  // Projekt eines Cases sind beliebig lang („BARMENIAGOTHAER") — nur dort skaliert.
+  const wort = Math.max(...part1.split(/[\s-]+/).map((w) => w.length));
+  const size1 = background ? Math.min(96, Math.floor(1300 / wort)) : 96;
+  const size2 = background ? (part2.length > 34 ? 56 : 76) : 116;
+
   return new ImageResponse(
     (
       <div
@@ -59,6 +67,12 @@ export function ogImage({ part1, part2, footer, slash = true }: OgImageParams) {
           justifyContent: "space-between",
           backgroundColor: DARK,
           padding: "64px 72px",
+          ...(background
+            ? {
+                backgroundImage: `linear-gradient(to top, rgba(20,20,15,0.95), rgba(20,20,15,0.35)), url(${background})`,
+                backgroundSize: "1200px 630px",
+              }
+            : {}),
         }}
       >
         {/* Wortmarke */}
@@ -81,7 +95,7 @@ export function ogImage({ part1, part2, footer, slash = true }: OgImageParams) {
             style={{
               display: "flex",
               fontFamily: "Montserrat",
-              fontSize: 96,
+              fontSize: size1,
               lineHeight: 1,
               letterSpacing: "-0.05em",
               textTransform: "uppercase",
@@ -96,7 +110,7 @@ export function ogImage({ part1, part2, footer, slash = true }: OgImageParams) {
               display: "flex",
               fontFamily: "EB Garamond",
               fontStyle: "italic",
-              fontSize: 116,
+              fontSize: size2,
               lineHeight: 1.05,
               letterSpacing: "-0.03em",
               color: "#ffffff",

@@ -1,3 +1,5 @@
+import { CASE_PAGE_SLUGS, casePagePath } from "@/lib/content/casePages";
+import { getCasesBySlugs } from "@/lib/content/cases";
 import { SERVICE_PAGES, servicePagePath } from "@/lib/leistungen";
 import { ORG, SITE_URL, absoluteUrl } from "@/lib/seo";
 
@@ -16,6 +18,10 @@ export function GET() {
       `- [${page.h1Plain}](${absoluteUrl(servicePagePath(page.slug))}): ${page.definition}`
   ).join("\n\n");
 
+  const cases = getCasesBySlugs(CASE_PAGE_SLUGS)
+    .map((c) => `- [${c.client}: ${c.project}](${absoluteUrl(casePagePath(c.slug))}): ${c.summary.split("\n\n")[0]}`)
+    .join("\n");
+
   const body = `# ${ORG.name}
 
 > ${ORG.description}
@@ -25,6 +31,10 @@ ${ORG.legalName} produziert Bewegtbild für Unternehmen und Marken. Die beiden S
 ## Leistungen
 
 ${services}
+
+## Referenzen
+
+${cases}
 
 ## Wichtige Seiten
 

@@ -1,12 +1,12 @@
 # CLAUDE.md — make/c Website
 
-Kompaktes Projekt-Gedächtnis für Claude-Sessions und Subagents. Stand: 27.12.2026.
+Kompaktes Projekt-Gedächtnis für Claude-Sessions und Subagents. Stand: 28.12.2026.
 
 Diese Datei enthält nur, was aus dem Code **nicht** hervorgeht: Entscheidungen, Fallstricke, Begründungen. Verzeichnisstruktur, Stack und Token-Werte stehen in `package.json`, `tailwind.config.ts` und im Dateibaum — bitte nicht hierher zurückkopieren. Was bereits erledigt ist, steht in `docs/CHANGELOG.md`.
 
 ## Projekt
 
-Firmenwebsite der Videoproduktions-Agentur **make/c** (Köln & Essen). Landingpage (One-Pager) + `/work`-Referenzen mit Case-Study-Detailseiten + Legal-Seiten. Dark-Premium-Look nach Figma-Design (`make_c Landingpage_PAUL`, fileKey `CtBJCsJbEpjFdqtm1Q4ODq`; Landing = Node `1:2`, Case-Study-Detail = Node `25:90`). Sprache: Deutsch.
+Firmenwebsite der Videoproduktions-Agentur **make/c** (Köln & Essen). Landingpage (One-Pager) + `/work`-Referenzen (17 von 34 Cases mit eigener Seite, der Rest im Fenster) + Legal-Seiten. Dark-Premium-Look nach Figma-Design (`make_c Landingpage_PAUL`, fileKey `CtBJCsJbEpjFdqtm1Q4ODq`; Landing = Node `1:2`, Case-Study-Detail = Node `25:90`). Sprache: Deutsch.
 
 ## Tech-Stack & Struktur
 
@@ -16,7 +16,8 @@ Stack siehe `package.json`. Nicht daraus ablesbar: **Vercel deployt automatisch 
 
 - `app/leistungen/[slug]/page.tsx` — SEO/GEO-Detailseite je Leistung (SSG über `generateStaticParams`), **sechs Seiten für sieben Leistungen**: „Video AI" (`artificial-intelligence`) hat seit 01.09.2026 keine Unterseite mehr, die Kachel verlinkt nach `make-ai.de` (siehe unten); seit 13.11.2026 neu ist „Video Branded Entertainment" (`branded-entertainment`, Platz 3). Eine Übersichtsseite `/leistungen` gibt es **nicht mehr** (User-Entscheidung 10.08.2026, siehe unten) — die sieben Leistungen stehen auf der Startseite unter dem Anker `#service`, und `/leistungen` leitet per `redirects()` in `next.config.ts` dorthin um.
 - `components/services/` — die Bausteine der Leistungsseite (ServiceHero, ServiceFacts, ServiceBlocks, ServiceFormats, ServiceSteps, ServiceImageBand, ServiceFaq, ServiceCases, ServiceRelated, ServiceCta). `ServiceFormats` (seit 17.11.2026) rendert nur, wo `SERVICE_PAGES[].formats` gesetzt ist — bisher allein Branded Entertainment. ⚠️ `ServiceAudience` ist am 12.08.2026 entfallen — „Für wen das passt" steht jetzt im blauen `ServiceFacts`-Block.
-- `e2e/` — fünf Playwright-Suiten, 56 Checks, `npm run e2e`. Details unten unter „Commands".
+- `app/work/[slug]/page.tsx` + `components/cases/` + `lib/content/casePages.ts` — **die 17 Case-Seiten** (seit 28.12.2026). Eigener Abschnitt „Case-Seiten" weiter unten.
+- `e2e/` — sechs Playwright-Suiten, 65 Checks, `npm run e2e`. Details unten unter „Commands".
 - `lib/content/` — **der gesamte Seiteninhalt**, hartcodiert: `landing.ts` (alle Landing-Sections), `cases.ts` (**die 34 Referenzen ab 2022** + `getCasesBySlugs()`), `workCategories.ts` (die 7 Filter-Kategorien = die 7 Leistungs-Kacheln — ⚠️ **nicht** deckungsgleich mit `SERVICE_PAGES`, das sind sechs), `services.ts` (die 7 Leistungs-Kacheln), `site.ts` (Header/Footer), `legal.ts` (Impressum als rohes Portable Text, Datenschutz seit 22.08.2026 über Bauhelfer `h2`/`h3`/`p`/`li` — der Text ist zu lang, um als Blockliteral noch prüfbar zu sein), `types.ts`
 - `lib/leistungen.ts` — der komplette Text der **sechs** Leistungsseiten. `SERVICE_PAGES[].slug` muss zu `SERVICES[].slug` in `lib/content/services.ts` passen, sonst verlinkt eine Kachel ins Leere. ⚠️ **Eine erlaubte Abweichung seit 01.09.2026:** `SERVICES` führt sieben Kacheln, `SERVICE_PAGES` sechs Seiten — `artificial-intelligence` trägt stattdessen `externalUrl: "https://make-ai.de"`. Wer eine weitere Leistung so umstellt, macht beides: Eintrag hier löschen **und** `externalUrl` dort setzen; nur eines von beidem ergibt entweder eine Kachel ins Leere oder eine Seite, die keiner verlinkt.
 - `instrumentation-client.ts` (Projektwurzel) — die **einzige** Stelle, an der die Reichweitenmessung konfiguriert wird; dazu der Reverse Proxy in `next.config.ts`. Eigener Abschnitt weiter unten.
@@ -34,7 +35,7 @@ npm run build        # Production-Build (voll statisch) — seit Next 16 ebenfal
 npm run start        # Production-Server, Voraussetzung für npm run e2e
 npx tsc --noEmit     # WICHTIG: der Build ignoriert Typfehler (ignoreBuildErrors) und
 npm run lint         # ruft ESLint gar nicht auf — beide daher separat!
-npm run e2e          # 56 Playwright-Checks gegen den laufenden Production-Server (⚠️ einer flattert, s.u.)
+npm run e2e          # 65 Playwright-Checks gegen den laufenden Production-Server (⚠️ einer flattert, s.u.)
 ```
 
 **Dev und Build laufen mit Turbopack** (Dev seit 30.07.2026, Build seit Next 16 am 27.12.2026). Der frühere `webpack()`-React-Alias in `next.config.ts` ist entfallen: er stammte aus der Sanity-Zeit, es gibt nur noch ein React im Baum. ⚠️ `next build` bricht ab, sobald dort wieder ein `webpack()`-Schlüssel steht.
@@ -55,7 +56,7 @@ NODE_PATH=/tmp/pw/node_modules node skript.mjs
 
 Damit lassen sich Elementgeometrien messen, Animationen über die Zeit sampeln und Sections screenshotten. Für Pixel-Fragen („Striche nicht auf einer Linie") ist das der einzige belastbare Weg — Grep im HTML reicht dafür nicht.
 
-**Für wiederkehrende Prüfungen gibt es seit 11.08.2026 `e2e/`** — fünf Suiten, 56 Checks (seit 27.12.2026, vorher 55), `npm run e2e` gegen den laufenden Production-Server (`npm run start`, **nicht** den Dev-Server). Sie sichern genau das ab, was sich im HTML nicht ablesen lässt: Scrollpositionen, Einblend-Zeitpunkte, Scroll-Locks, Zurück-Navigation, Weiterleitungen. `e2e/config.mjs` kapselt Playwright-Pfad, Chrome und Basis-URL (alle per Env überschreibbar).
+**Für wiederkehrende Prüfungen gibt es seit 11.08.2026 `e2e/`** — sechs Suiten, 65 Checks (seit 28.12.2026: `case-pages.mjs` neu, vorher 56), `npm run e2e` gegen den laufenden Production-Server (`npm run start`, **nicht** den Dev-Server). Sie sichern genau das ab, was sich im HTML nicht ablesen lässt: Scrollpositionen, Einblend-Zeitpunkte, Scroll-Locks, Zurück-Navigation, Weiterleitungen. `e2e/config.mjs` kapselt Playwright-Pfad, Chrome und Basis-URL (alle per Env überschreibbar).
 
 ⚠️ **Die Suite ist nicht grün und war es auch am 22.08. nicht** (gemessen 25.08.2026 in drei Läufen: 53/55, 51/55, 52/55). Die 2–4 Fehlschläge sind **immer** derselbe Fall: ein Ankersprung **beim frischen Laden mit Hash** landet 20–51 px unter dem Seitenrand statt auf den geforderten ≥60 (`HEADER_OFFSET` = 84). Betroffen: `A-direkter-load-#contact`, `6-anker-frei-vom-header`, `alte-url-leitet-um@390`. Auf `d616491` fällt derselbe Check **schlechter** aus (`#contact` wird meist gar nicht gefunden). Gemessene Diagnose und der Verdacht auf ein Rennen in `SmoothScroll.tsx` stehen in `docs/HANDOVER.md`. **Wer die Suite laufen lässt, weiß damit: 51–53/55 ist der Normalzustand, nicht der Beweis für einen Fehler in der eigenen Änderung.** ⚠️ **Am 12.09.2026 vier Läufe: 55/55, 55/55, 53/55, 54/55.** Die ersten beiden hatten kurz den Verdacht genährt, `skipTrailingSlashRedirect: true` (Reverse Proxy) habe das Rennen entschärft — die beiden folgenden widerlegen das. Es bleibt dieselbe Flatterhaftigkeit, und es bleibt immer derselbe Check: `A-direkter-load-#contact@390`, zuletzt mit `sectionTopViewport: 45` statt der geforderten ≥60. **Zwei grüne Läufe sind hier kein Beweis.** ⚠️ Die Suiten behaupten **feste Zahlen** — die drei inhaltlichen stehen seit 12.08.2026 gebündelt in `CONTENT` (`e2e/config.mjs`): 31 Cases, 8 Treffer im Filter „Video Event Content", 6 Selected-Work-Kacheln — Stand 27.12.2026 **34 Cases, 9 Treffer** (`flughafen-koeln-bonn-last-minute` neu; 17.11.2026 33/9 mit `the-perfect-jean`; 05.10.2026 32/9 mit `koeln-marathon`, 01.09.2026 31/8 nach dem Wegfall von `ihk-koeln`). Am 17.11.2026 lief die Suite zweimal **55/55**. Wer Inhalt ändert, fasst nur diese Konstante an; Details in `e2e/README.md`.
 
@@ -108,11 +109,15 @@ damit auf den falschen Case. Seit 13.11.2026 zeigt `merkur-lighthouse` **überal
 ein Standbild aus der Doku (Roulettekessel) statt der Titelkarte — Startseite,
 `/work` und Case-Fenster; ein eigenes `poster` gibt es nicht mehr.
 
+⚠️ **17 Cases haben eine eigene Seite, 17 das Fenster** (seit 28.12.2026). Wer in
+`CASE_PAGES` (`lib/content/casePages.ts`) steht, hat eine Seite; alles Weitere im
+Abschnitt „Case-Seiten".
+
 ⚠️ **Auch vom Flughafen Köln Bonn gibt es zwei Cases** (seit 27.12.2026):
 `flughafen-koeln-bonn` ist der informative Imagefilm „Tag und Nacht" (Startseite,
 Leistungsseite Video Produktion), `flughafen-koeln-bonn-last-minute` der
-Emotionsfilm „Last Minute – A CGN Story" — bisher nur auf `/work`, dort an erster
-Stelle.
+Emotionsfilm „Last Minute – A CGN Story" — auf `/work` an erster Stelle. Beide
+Case-Seiten verlinken unten aufeinander (User-Wunsch).
 
 - **Herkunft:** die Projekte kommen aus der alten Portfolio-Seite (`make-c.de/portfolio`) —
   Titel, Untertitel und Bilder aus einem HTML-Export, Texte/Jahre/Videos/Credits von
@@ -167,6 +172,39 @@ Stelle.
 - ⚠️ **`year` ist das Veröffentlichungsdatum der alten Seite**, nicht zwingend das
   Produktionsjahr. Steht auf der Kachel neben dem Kunden — und ist seit 12.08.2026
   zugleich das Kriterium dafür, ob ein Case überhaupt auf der Seite steht.
+
+## Case-Seiten (`/work/<slug>`) — seit 28.12.2026
+
+Auslöser war der User: die sechs Startseiten-Cases plus elf weitere sollen „wirklich
+schöne Landing-Pages" mit Wow-Effekt bekommen, **ohne ein Wort zu ändern**.
+
+- **`CASE_PAGES` (`lib/content/casePages.ts`) ist der einzige Schalter.** Ein Eintrag dort
+  erzeugt Seite, OG-Bild, Sitemap- und `llms.txt`-Eintrag, macht aus jeder Kachel einen Link
+  (`components/work/CaseOpener.tsx`) und leitet `/portfolio/<slug>` direkt um. Ohne Eintrag
+  bleibt das Fenster, `/work/<slug>` ist dann eine 404 (`dynamicParams = false`).
+- ⛔ **Texte stehen nur in `cases.ts`**, die Seite zeigt sie wörtlich; `case-pages.mjs`
+  vergleicht das. `numbers` (der blaue Zahlenblock) darf nur Zahlen führen, die im Case-Text
+  stehen. Ein `quote` rendert die Seite **nicht** — keiner der 17 hat eines, der Test schlägt
+  sonst an.
+- **Der Kopf** (`CaseHero.tsx` + `.case-hero` in `globals.css`): das Bild füllt den Schirm und
+  schrumpft beim Scrollen auf den Rahmen des Videos dahinter. framer-motion schreibt nur die
+  Variable `--p`, die ganze Geometrie ist CSS. Fallen: (1) `<main>` braucht `overflow-x-clip`,
+  mit `-hidden` haftet nichts mehr. (2) Das Bild muss **über** dem Player liegen, bis es
+  angekommen ist — sonst lädt ein Klick aufs Kopfbild YouTube, bevor der Datenschutz-Hinweis zu
+  sehen war. (3) Der Player ist oben per `opacity` versteckt, nicht per `visibility`, damit der
+  Play-Knopf per Tab erreichbar bleibt. (4) Mit „Bewegung reduzieren" und in Fenstern unter
+  481 px Höhe stehen Bild und Film schlicht untereinander — das ist der Grundzustand im CSS.
+- **Übergang Kachel → Seite:** Reacts `ViewTransition` (`CaseMorph`), je Seite darf ein Slug nur
+  einmal umhüllt sein. Kopfleiste und Titel haben eigene `view-transition-name`s, damit sie über
+  dem wachsenden Bild liegen. Browser ohne Unterstützung wechseln einfach die Seite.
+- **Kopf-Videos und Standbilder** baut `node scripts/build-case-loops.mjs` aus unserem eigenen
+  Material (Showreel, Header-Video, Leistungs-Loops in `assets/masters/`), die Zuordnung Szene →
+  Case steht nur dort. Zehn Cases haben ein Kopf-Video. ⚠️ **Ohne** sind `atlantik-bruecke-70-jahre`,
+  `cwh-bih-sbv-wahl`, `dmexco-2023`, `koeln-marathon`, `kpmg`, `masco-group` und
+  `zurich-sicherheit-im-strassenverkehr`: dafür liegt kein Bewegtbild vor, das Kopfbild zoomt
+  dort langsam. Mit den Original-Dateien ist ein Loop eine Zeile im Skript plus `loop: true`.
+- `sharp` steht seither als eigene Abhängigkeit in `package.json`: die OG-Route rechnet die
+  Case-Bilder in JPEG um, weil Satori kein WebP kann. Vorher kam es nur über Next mit.
 
 ## Design-System
 
@@ -254,7 +292,7 @@ es nicht. Jetzt sind Text und Code deckungsgleich — **und müssen es bleiben.*
 - ⚠️ **Die Tab-Icons laufen über die Next-Dateikonventionen — `app/layout.tsx` hat deshalb bewusst *kein* `icons`-Feld** in der Metadata (13.08.2026). `app/icon.png` (512), `app/apple-icon.png` (180) und `app/favicon.ico` (16/32/48) verlinkt Next von selbst; ein `icons`-Feld hätte **Vorrang** und würde sie wieder abschalten. Genau das war vorher der Fall: alle drei Einträge zeigten auf `/makec-logo-icon.png`, die **Wortmarke** in 1921×1081 schwarz auf Weiß — im Tab ein weißer Balken mit unlesbarem Text. Die drei Dateien baut `node scripts/build-favicon.mjs` aus der Wortmarke (schneidet das „/c" heraus, invertiert, setzt es auf `#14140F`). `/makec-logo-icon.png` bleibt richtig als **Organisations-Logo in der JSON-LD** (`lib/seo.ts`) — dort will Google die Wortmarke, kein Signet. Nicht verwechseln.
 - **OG-Bilder laufen über normale Routen (`/og`, `/leistungen/<slug>/og`), nicht über `opengraph-image.tsx`.** Grund: Nexts Dateikonvention gilt nur für ihr eigenes Segment und wird von Kindsegmenten mit eigenem `openGraph` verworfen — dabei lässt Next den Wert `"/opengraph-image"` in `openGraph.images` auch noch stillschweigend fallen. Verifiziert: mit der Konvention hatten `/work`, `/impressum`, `/datenschutz`, `/leistungen` **kein** og:image. Also `ogImage` in `pageMetadata()` explizit setzen und im ausgelieferten HTML prüfen.
 - ⚠️ **Die Agenturseite trägt drei Angaben aus der alten Seite, die niemand bestätigt hat** (`lib/content/agenturen.ts`, je mit ⚠️ im Code): die Vorlaufzeit „7 bis 14 Tage", das „eigene Greenbox-Studio" und die Aussage zu Retainern und Rahmenverträgen. Vor dem Freischalten der Indexierung gegenlesen. ⚠️ **Die Zahlen der alten Seite sind bewusst nicht übernommen** — dort stand „über 120 festangestellte Video-Profis" und „5.000+ Videos", die Startseite sagt „> 100 feste Mitarbeiter" und „> 10.000 Videos". Zwei verschiedene Zahlen auf derselben Website wären schlimmer als gar keine; wer das anfasst, ändert `lib/content/landing.ts` mit.
-- ⚠️ **Drei Case-Slugs stehen doppelt: in `lib/content/cases.ts` und in `next.config.ts`.** Die Alt-URLs `/portfolio/zieglers-zeitgeist/`, `/portfolio/thermengruppe-josef-wund/` und `/portfolio/bih/` leiten von Hand auf `?case=zeitgeist`, `?case=wundholding` und `?case=cwh-bih-sbv-wahl` um, weil die Projekte heute anders heißen. **Wer einen dieser drei Cases umbenennt oder löscht, muss die Regel mitziehen** — sonst fällt die Alt-Adresse still auf `/work` zurück, ohne Fehler und ohne dass ein Typ das merkt. Alle anderen Alt-Slugs laufen über den Auffang-Eintrag `/portfolio/:slug` und stimmen automatisch, solange der Case-Slug gleich bleibt. Die Auswertung von `?case=` sitzt in `components/work/useCaseModal.ts` und ist **optional**: nur `WorkGrid.tsx` übergibt `caseStudies` und schaltet sie damit frei — auf der Startseite und den Leistungsseiten soll `?case=` bewusst nichts öffnen.
+- ⚠️ **Drei Case-Slugs stehen doppelt: in `lib/content/cases.ts` und in `next.config.ts`.** Die Alt-URLs `/portfolio/zieglers-zeitgeist/`, `/portfolio/thermengruppe-josef-wund/` und `/portfolio/bih/` leiten von Hand auf `/work/zeitgeist`, `/work/wundholding` und `/work/cwh-bih-sbv-wahl` um (seit 28.12.2026, vorher `?case=`), weil die Projekte heute anders heißen. **Wer einen dieser drei Cases umbenennt oder löscht, muss die Regel mitziehen** — sonst läuft die Alt-Adresse in eine 404, ohne dass ein Typ das merkt (`case-pages.mjs` prüft es). Alle anderen Alt-Slugs laufen über zwei Regeln — Cases mit eigener Seite auf `/work/:slug` (Liste aus `CASE_PAGE_SLUGS`), der Rest über den Auffang-Eintrag `/portfolio/:slug` aufs Fenster — und stimmen automatisch, solange der Case-Slug gleich bleibt. Die Auswertung von `?case=` sitzt in `components/work/useCaseModal.ts` und ist **optional**: nur `WorkGrid.tsx` übergibt `caseStudies` und schaltet sie damit frei — auf der Startseite und den Leistungsseiten soll `?case=` bewusst nichts öffnen.
 - **SEO/GEO-Schalter:** `NEXT_PUBLIC_SEO_INDEX` steuert `robots` im Layout **und** `app/robots.ts`. Ohne die Variable ist die Seite `noindex` und `Disallow: /` — Zustand bis zum Go-Live. Zum Freischalten `NEXT_PUBLIC_SEO_INDEX=true` setzen und **neu deployen** (build-time inlined!). ⚠️ **Die Basis-URL braucht dafür keine Variable mehr:** `SITE_URL` (`lib/seo.ts`) trägt seit 11.09.2026 die Domain fest im Code — **seit 12.09.2026 mit `www.`**, weil Vercel unter `www.make-c.de` ausliefert und die Apex-Domain nur mit 308 dorthin umleitet; ohne das zeigten Canonical, og:url, Sitemap, JSON-LD und `llms.txt` auf eine Adresse, die sofort weiterleitet. Wer die Hauptdomain in Vercel umdreht, ändert die Konstante mit — vorher stand dort die Projekt-URL des **alten** Vercel-Accounts (`make-c-website.vercel.app`). `NEXT_PUBLIC_SITE_URL` bleibt auswertbar, ist aber optional und nur für abweichende Preview-Domains gedacht; gesetzt wird sie als Typ **Config**, und ein leerer Wert ist verboten (siehe oben). Die frühere statische `public/robots.txt` wurde entfernt — eine Datei in `public/` gewinnt gegen den gleichnamigen Route Handler und hätte `app/robots.ts` wirkungslos gemacht. Nicht wieder anlegen.
 - Leistungs-Detailseiten liegen unter **`/leistungen/[slug]`** (nicht `/services/…`). Ihr Text kommt aus `lib/leistungen.ts`, das Bild (Fallback, wenn es kein Loop-Video gibt) aus `lib/content/services.ts`. **Zwei Listen mit denselben Slugs**: `SERVICE_PAGES` (`lib/leistungen.ts`) und `SERVICES` (`lib/content/services.ts`) — weicht ein Slug ab, verlinkt die Kachel auf eine 404. Das prüft kein Typ, nur der Blick.
 - Die Loop-Videos liegen unter `public/leistungen-loops/<leistungs-slug>.mp4`, dazu je ein `-poster.webp`. **Alle sieben sind 1280×720 (16:9)**. Der schwerste ist seit 13.11.2026 `branded-entertainment.mp4` mit 1,19 MB (die anderen 0,40–0,83 MB) — Las-Vegas-Material mit viel Licht und Bewegung; mit CRF 30 statt 28 wären es 1,0 MB. Auf der Detailseite läuft der Loop seit 12.08.2026 als **Header** (`ServiceHero`), nicht mehr im Medienrahmen von `ServiceBlocks` — dort steht jetzt ein Set-Foto. Das Poster leiten alle Stellen über `loopPoster()` (`lib/leistungen.ts`) aus dem Videonamen ab, es steht bewusst nicht als zweites Datenfeld daneben.
@@ -304,7 +342,7 @@ es nicht. Jetzt sind Text und Code deckungsgleich — **und müssen es bleiben.*
 - **Die Übersichtsseite `/leistungen` ist entfallen (User-Entscheidung 10.08.2026).** Begründung des Users: die Leistungen stehen auf der Startseite, die Zwischenseite war eine Ebene zu viel. Was dabei geprüft wurde: die Seite war **kein** Duplikat (nur der Kachelblock war wortgleich mit der Startseite, 309 Zeichen; 65 von 109 Wörtern kamen dort nicht vor), aber sie listete die sechs Leistungen **auf sich selbst zweimal** (Bildkacheln + „Im Überblick") und hatte mit ~1.900 Zeichen wenig Substanz. Ich hatte zum Behalten geraten — sie war die Brotkrumen-Elternebene aller sechs Detailseiten und mit 12 Links deren stärkster interner Verteiler. Der User hat anders entschieden; die Ebene liegt jetzt auf dem Anker `/#service`. **Falls sie je zurückkommt:** `git show` auf `app/leistungen/page.tsx`, dazu Sitemap-Eintrag, `llms.txt`, den Redirect in `next.config.ts` und die Nav-Links in `lib/data.ts` zurückdrehen.
 - ✅ **Die „latente Sichtbarkeits-Falle" in `MotionSection` ist eingetreten und behoben (27.12.2026).** `viewport={{ amount: 0.25 }}` verlangt ein Viertel der **Sektionshöhe** gleichzeitig im Fenster; mit der siebten Leistung (13.11.2026) brauchte `#service` dafür 817 px Fensterhöhe bei 1440 px Breite — auf vielen Laptops blieb der ganze Bereich live **schwarz**, auf flachen Handys auch FAQ und „Was wir konkret machen". Der User hatte es gemeldet und auf PostHog getippt. Jetzt `amount: "some"`; **keinen Anteil wieder eintragen**, der Check `F-sektionen-flaches-fenster` (`verify-anchor.mjs`) prüft es bei 1440×640. ⚠️ Die Sektionen selbst hängen weiter an der Hydration (gewollte Einblendung). Der **Kopftext der Startseite nicht mehr**: das Intro in `Hero.tsx` ist seit demselben Tag eine CSS-Animation (`hero-in`), weil der Text auf langsamen Handys erst nach rund 5 s stand (LCP 5,3 s → 1,3 s bei 4× CPU-Drossel und 1,6 Mbit/s).
 - **Nachlauf nach einer Navigation:** Trackpad-Momentum, das nach dem Klick noch eintrifft, wird 400 ms lang geschluckt (`SETTLE_MS` in `SmoothScroll.tsx`). Im Extremfall (Klick ohne Pause nach der Wischbewegung, 1,2 s Nachlauf) bleiben gemessen 276 px Restversatz. Längeres Warten würde ein absichtliches Scrollen direkt nach dem Klick verschlucken — bewusst so.
-- Die Cases haben seit der Modal-Umstellung (`b890bf9`) **keine eigenen URLs**: 31 Inhalte, 0 indexierbare Seiten — der größte strukturelle SEO-Verlust, aber eine Produktentscheidung. `/work` zeichnet sie als `CollectionPage`/`ItemList` (ohne `url`) aus. Falls das je gedreht wird: `/work/[slug]` wäre aus `CASES` heraus trivial zu bauen (`generateStaticParams` über die Slugs), und die Texte sind jetzt lang genug, dass sich eigene Seiten lohnen.
+- **17 Cases haben noch keine eigene Seite** (nur das Fenster auf `/work`): meist fehlen Bilder oder Text. Aufnehmen heißt ein Eintrag in `CASE_PAGES`, siehe „Case-Seiten". Die 17 mit Seite sind seit 28.12.2026 einzeln indexierbar.
 - **Echte Gotham-Fontdateien fehlen weiterhin** — Montserrat läuft als Ersatz unter `--font-gotham`, der Austausch passiert allein in `app/layout.tsx`.
 - **Die Texte der fünf Leistungsseiten wollen fachlich gegengelesen werden** (`lib/leistungen.ts`): Dauern, Ablauf und die Preisaussagen in den FAQ.
 - **Case-Inhalte, Stand 27.12.2026** — Zahlen jederzeit über `node scripts/check-cases.mjs`: 34 Referenzen, **11 vollständig**, 8 ohne Video, 9 ohne Credits, 19 ohne Leistungs-Tags, **0 Platzhalter**. Neun Texte sind bis heute von niemandem bestätigt (Liste im Skript, Konstante `IMPORTIERT`), einer davon — `fom-studio` — ist von Claude nach Stichworten formuliert. ⚠️ Die frühere Notiz „`headline`, `introHeading` … noch zu pflegen" ist überholt: diese Felder gibt es am `CaseStudy`-Typ seit dem CMS-Ausbau nicht mehr.

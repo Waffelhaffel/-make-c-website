@@ -1,6 +1,6 @@
 # E2E-Prüfungen
 
-56 Checks in fünf Suiten, mit echtem Chrome gegen den **Production-Build**. Sie
+65 Checks in sechs Suiten, mit echtem Chrome gegen den **Production-Build**. Sie
 sichern das Verhalten ab, das sich nicht im HTML ablesen lässt: Scrollpositionen,
 Einblend-Zeitpunkte, Scroll-Locks, Zurück-Navigation, Weiterleitungen.
 
@@ -48,7 +48,8 @@ läuft: beide schreiben nach `.next/`.
 | `verify-anchor.mjs` | 8 | Deep-Link mit Hash, Anker aus Seitenmenü und Header, Filter und Case-Fenster auf `/work`, alle Sektionen sichtbar im flachen Fenster |
 | `journey.mjs` | 4 | Der vom Nutzer beschriebene Weg: scrollen, Kachel klicken, zurück — mit echtem Mausrad, Desktop und Mobile |
 | `leistungen-weg.mjs` | 12 | Nach dem Entfall der Übersichtsseite: `#service` als Ziel von Nav, Brotkrume und 404, plus die 307 von `/leistungen` |
-| `selected-work.mjs` | 12 | Die sechs Selected-Work-Kacheln, ihre Case-Fenster, das Raster auf `/work`, Kategoriefilter, Mobile |
+| `selected-work.mjs` | 10 | Die sechs Selected-Work-Kacheln samt Weg zur Case-Seite und zurück, das Raster auf `/work`, Kategoriefilter, Mobile |
+| `case-pages.mjs` | 11 | Die Case-Seiten: Text wörtlich wie in `cases.ts`, keine fremden Hosts vor dem Play-Klick, Textüberlauf bei sieben Breiten, Kopf-Animation, „Bewegung reduzieren", Alt-URLs, `?case=` |
 
 ## ⚠️ Die Suiten behaupten feste Zahlen
 
@@ -57,10 +58,10 @@ macht sie aber pflegebedürftig. Wer Inhalt ändert, muss sie nachziehen:
 
 | Erwartung | Wo |
 |---|---|
-| **30** Cases, Trefferanzeige „30 Projekte" | `CONTENT.CASES` in `config.mjs` |
+| **34** Cases, Trefferanzeige „34 Projekte" | `CONTENT.CASES` in `config.mjs` |
 | **9** Treffer im Filter „Video Event Content" | `CONTENT.FILTER` in `config.mjs` |
 | **6** Selected-Work-Kacheln, alle klickbar | `CONTENT.SELECTED_WORK` in `config.mjs` |
-| Die Filter-Chips heißen wie die sechs Leistungen | `selected-work.mjs` (Schleife bei „5-filter-…") |
+| Die Filter-Chips heißen wie die sieben Leistungen | `selected-work.mjs` (Schleife bei „5-filter-…") |
 | **12** Elemente mit `data-cursor="VIEW"` auf der Startseite | `verify-anchor.mjs` |
 | Scrollwerte wie `sectionTop ≥ 60` (Header ist 70 px, `scroll-padding-top` 84 px) | mehrere |
 

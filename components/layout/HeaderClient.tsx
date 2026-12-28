@@ -60,7 +60,9 @@ export function HeaderClient({ settings }: HeaderClientProps) {
   }, [isOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex h-[70px] items-center justify-between px-6 md:px-10 xl:px-[70px] bg-makec-dark">
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="fixed top-0 left-0 right-0 z-50 flex h-[70px] items-center justify-between px-6 md:px-10 xl:px-[70px] bg-makec-dark">
       <Link href="/" className="font-gotham text-2xl font-bold italic tracking-tight text-white z-[60]">
         make/c
       </Link>

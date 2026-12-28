@@ -11,11 +11,13 @@ type LazyVideoProps = {
    * Rahmen bis dahin eine schwarze Fläche.
    */
   poster?: string;
+  /** Meldet das erste laufende Bild — zum weichen Einblenden über einem Standbild. */
+  onPlaying?: () => void;
 };
 
 // Autoplay-Loop-Video, das erst kurz vor Erreichen des Viewports lädt und
 // außerhalb pausiert — verhindert, dass alle Loops die initiale Ladezeit fressen.
-export function LazyVideo({ src, className, poster }: LazyVideoProps) {
+export function LazyVideo({ src, className, poster, onPlaying }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
@@ -55,6 +57,7 @@ export function LazyVideo({ src, className, poster }: LazyVideoProps) {
       loop
       playsInline
       preload="none"
+      onPlaying={onPlaying}
       className={className}
     />
   );

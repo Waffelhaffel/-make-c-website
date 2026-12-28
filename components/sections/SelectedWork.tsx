@@ -7,6 +7,7 @@ import { MixedHeadline } from "@/components/ui/MixedHeadline";
 import { PillButton } from "@/components/ui/PillButton";
 import { Swoosh } from "@/components/ui/Swoosh";
 import { CaseModal } from "@/components/work/CaseModal";
+import { CaseMorph, CaseOpener } from "@/components/work/CaseOpener";
 import { useCaseModal } from "@/components/work/useCaseModal";
 import type { CaseStudy } from "@/lib/content/types";
 
@@ -50,13 +51,15 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
 
           const tile = (
             <div className="w-full overflow-hidden bg-makec-dark relative aspect-[960/538]">
-              <Image
-                src={project.image}
-                alt={project.name}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
+              <CaseMorph slug={project.caseSlug ?? project.name}>
+                <Image
+                  src={project.image}
+                  alt={project.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+              </CaseMorph>
               {/* Abdunklung auf 55 %: bei 30 % stand das Genre-Label (das kleine
                   gesperrte Wort) auf hellen Stills praktisch im Bild und war
                   kaum zu lesen. */}
@@ -78,19 +81,18 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
             </div>
           );
 
-          // Ohne passenden Case gibt es nichts zu öffnen: dann kein Button, kein
+          // Ohne passenden Case gibt es nichts zu öffnen: dann kein Link, kein
           // data-cursor="VIEW" — sonst verspricht die Kachel eine Case-Ansicht,
           // die nie aufgeht.
           return doc ? (
-            <button
+            <CaseOpener
               key={project.name}
-              type="button"
-              onClick={() => openCase(doc)}
+              item={doc}
+              onOpen={openCase}
               className="block w-full text-left group relative"
-              data-cursor="VIEW"
             >
               {tile}
-            </button>
+            </CaseOpener>
           ) : (
             <div key={project.name} className="block w-full group relative">
               {tile}
