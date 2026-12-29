@@ -20,8 +20,8 @@ import type { CaseStudy } from "./types";
 // Entfallen ist am 01.09.2026 `ihk-koeln` (Bild in `assets/_unused/work/`).
 //
 // ⚠️ **`year` steht seit 01.09.2026 nicht mehr auf der Kachel** (`WorkGrid.tsx`),
-// sondern nur noch in der Metazeile des Case-Fensters (`CaseModal.tsx`). Das
-// Feld bleibt Pflicht: es trägt den 2022-Schnitt.
+// sondern nur noch in den Eckdaten der Case-Seite. Das Feld bleibt Pflicht: es
+// trägt den 2022-Schnitt.
 //
 // Herkunft (08/2026): die Projekte kommen aus der alten Portfolio-Seite
 // make-c.de/portfolio (Titel, Untertitel und Bilder aus dem HTML-Export,
@@ -37,8 +37,7 @@ import type { CaseStudy } from "./types";
 //
 // ⚠️ `categories` sind seit 12.08.2026 **die Leistungs-Slugs** (seit 13.11.2026 sieben) aus
 // `./workCategories.ts`, nicht mehr die 14 Genre-Kategorien der alten
-// Portfolio-Seite. `category` ist dieselbe Information ausgeschrieben, mit
-// „ · " verbunden — beides zusammen ändern.
+// Portfolio-Seite.
 //
 // ⚠️ `year` stammt aus dem Veröffentlichungsdatum der alten Seite und kann vom
 // Produktionsjahr abweichen. Es ist zugleich das Kriterium für den Schnitt bei
@@ -62,9 +61,7 @@ export const CASES: CaseStudy[] = [
     project: "Emotionsfilm „Last Minute – A CGN Story“",
     // Veröffentlichung: Dezember 2026 (YouTube: 14.12.2026).
     year: "2026",
-    category: "Video Produktion · Video Branded Entertainment",
     categories: ["video-produktion", "branded-entertainment"],
-    kicker: "/ Case Study /",
     // Text vom User (Word-Entwurf vom 21.12.2026), unverändert.
     summary:
       "Zwei Reisen, ein Ziel: Maya macht sich auf den Weg zu ihrem kranken Vater nach Köln. Zur selben Zeit ist ein dringend benötigtes Medikament unterwegs – über das UPS-Netzwerk und den Flughafen Köln Bonn bis in die Uniklinik. Am frühen Morgen kreuzen sich beide Wege am Krankenbett, und der Vater lächelt: „Schon viel besser, mein Schatz.“\n\n" +
@@ -83,8 +80,8 @@ export const CASES: CaseStudy[] = [
     video: "https://www.youtube.com/watch?v=Bop04QNCDlo",
     // Kein Bild geliefert: beides sind YouTube-Vorschaubilder (1280×720), lokal
     // abgelegt (Originale in `assets/masters/work/`). Kachel = Filmszene ohne
-    // Text, das Gesicht steht mittig und trägt den 4:5-Beschnitt; im
-    // Case-Fenster steht das offizielle Titelbild mit Schriftzug.
+    // Text, das Gesicht steht mittig und trägt den 4:5-Beschnitt; auf der
+    // Case-Seite steht das offizielle Titelbild mit Schriftzug.
     image: { src: "/work/flughafen-koeln-bonn-last-minute.webp", alt: "Flughafen Köln Bonn — Szene aus „Last Minute – A CGN Story“" },
     poster: { src: "/work/flughafen-koeln-bonn-last-minute-poster.webp", alt: "Flughafen Köln Bonn — Titelbild von „Last Minute – A CGN Story“ auf dem nächtlichen Vorfeld" },
     credits: [
@@ -105,9 +102,7 @@ export const CASES: CaseStudy[] = [
     project: "Avatar-Live-KI-Pressekonferenz China und Japan",
     // Veröffentlichung: 2026.
     year: "2026",
-    category: "Video Event Content · Video AI",
     categories: ["event-content", "artificial-intelligence"],
-    kicker: "/ Case Study /",
     // Text vom User (17.11.2026), nur orthografisch korrigiert. Die
     // RTL-Berichterstattung steht damit wieder drin — als Satz, ohne Link. (Im
     // alten Text stand bis 25.08.2026 ein RTL-Absatz mit einem Link, den es nie
@@ -139,8 +134,8 @@ export const CASES: CaseStudy[] = [
         poster: { src: "/work/koelnmesse-anuga-pressekonferenz-video-2.webp", alt: "Anuga FoodTec 2026 — Casefilm zur Pressekonferenz mit KI-Avataren" },
       },
     ],
-    // Bild 1 der Lieferung (16:9, beide Avatare), dient auch als Standbild im
-    // Case-Fenster. Das 4:5-Raster auf /work schnitte mittig genau zwischen die
+    // Bild 1 der Lieferung (16:9, beide Avatare), dient auch als Standbild auf der
+    // Case-Seite. Das 4:5-Raster auf /work schnitte mittig genau zwischen die
     // zwei Personen — `imagePosition` setzt den Ausschnitt auf Oliver Frese.
     // Original: `assets/masters/work/anuga-foodtec-2026-1.png`.
     image: { src: "/work/koelnmesse-anuga-pressekonferenz.webp", alt: "Anuga FoodTec 2026 — die KI-Avatare im virtuellen Studio der Pressekonferenz" },
@@ -150,8 +145,8 @@ export const CASES: CaseStudy[] = [
       { role: "Ort", name: "Köln" },
       { role: "Steuerung", name: "Michael Ramlau, Eric Nitschke" },
     ],
-    // Bild 2 der Lieferung („für die Infos"). Ein einzelnes Galeriebild läuft im
-    // Case-Fenster über die volle Breite; die Quelle ist 4:3 → `standard`, kein
+    // Bild 2 der Lieferung („für die Infos"). Ein einzelnes Galeriebild läuft auf der
+    // Case-Seite über die volle Breite; die Quelle ist 4:3 → `standard`, kein
     // Beschnitt. Original: `assets/masters/work/anuga-foodtec-2026-2.jpg`.
     gallery: [
       { src: "/work/koelnmesse-anuga-pressekonferenz-gallery-1.webp", alt: "Anuga FoodTec 2026 — das make/c-Team steuert die Live-Pressekonferenz aus den Räumen in Köln", ratio: "standard" },
@@ -164,9 +159,7 @@ export const CASES: CaseStudy[] = [
     project: "Content Automation mit KI „The perfect Jean“",
     // Produktion: 2026.
     year: "2026",
-    category: "Video AI",
     categories: ["artificial-intelligence"],
-    kicker: "/ Case Study /",
     // Text vom User (17.11.2026), nur orthografisch korrigiert (u. a. „Was an
     // dem diesen Video" → „diesem").
     summary:
@@ -174,7 +167,7 @@ export const CASES: CaseStudy[] = [
       "Was an diesem Video gibt es wirklich? Die Jeans. Von ihr hatten wir diverse Produktshots. Die Charaktere, die Videosequenzen, die Grafiken, der Schnitt, die Musik: KI. Take a look into the future.",
     services: ["Weitestgehend vollautomatisierte KI Videos"],
     // „TPJ_Ad2_Shift_9x16_v3", 45 s, **Hochformat 9:16** (oEmbed geprüft
-    // 17.11.2026). Das Case-Fenster spielt Videos in einem 16:9-Rahmen, der
+    // 17.11.2026). Die Case-Seite spielt Videos in einem 16:9-Rahmen, der
     // Vimeo-Player zeigt dieses also mittig mit schwarzen Rändern links und
     // rechts. ⚠️ Privacy-Hash `/5e84835765` muss dranbleiben — ohne ihn 403.
     video: "https://vimeo.com/1247604781/5e84835765",
@@ -183,7 +176,7 @@ export const CASES: CaseStudy[] = [
     // Die Kachel ist ein 4:5-Ausschnitt **oberhalb** der eingebrannten
     // Einblendung „6:04 PM: THE SWAMPY WEDGIE" (x 0, y 120, 848×1060) — mittig
     // geschnitten lag die auf dem Handy genau hinter der Kachelschrift. Das
-    // Standbild im Case-Fenster zeigt das volle Hochformat, wie beim
+    // Standbild auf der Case-Seite zeigt das volle Hochformat, wie beim
     // Köln-Marathon-Reel auf einem unscharfen 16:9-Grund. Liefert der User ein
     // eigenes Motiv (etwa einen Produktshot der Jeans), nur die zwei Dateien tauschen.
     image: { src: "/work/the-perfect-jean.webp", alt: "„The perfect Jean“ — Szene aus dem KI-generierten Werbeclip" },
@@ -202,15 +195,13 @@ export const CASES: CaseStudy[] = [
     // Vimeo-Titel „Telekom: DIGITAL X 2025 (Opener)" und **vom User bestätigt**
     // (25.08.2026).
     year: "2025",
-    category: "Video Event Content",
     categories: ["event-content"],
-    kicker: "/ Case Study /",
     summary:
       "Für die DIGITAL X von der Telekom haben wir sämtliche Assets für die Event-Technik entwickelt und produziert. Am wichtigsten war die Entwicklung eines Event-Opening-Clips, welcher zwar auch aus Stock-Footage bestand, aber durch den Einsatz von KI so angepasst wurde, dass die Magenta-Farbe des Kunden immer wieder auftaucht.",
     // ⚠️ Privacy-Hash `/c758523c3c` muss dranbleiben — ohne ihn 403.
     video: "https://vimeo.com/1122980838/c758523c3c",
     // 4:5 vorgeschnitten (614×768): im mittigen Beschnitt des Rasters fiel das
-    // „R" von READY weg. Das Case-Fenster zeigt das Standbild im 16:9-Rahmen,
+    // „R" von READY weg. Die Case-Seite zeigt das Standbild im 16:9-Rahmen,
     // deshalb dort das ungeschnittene Poster.
     image: { src: "/work/telekom.webp", alt: "Telekom — Event Content" },
     poster: { src: "/work/telekom-poster.webp", alt: "Telekom — Event Content" },
@@ -227,9 +218,7 @@ export const CASES: CaseStudy[] = [
     // des Trailers (02.11.2022) und **vom User bestätigt** (25.08.2026). Ein
     // laufendes Engagement, das Jahr ist also ein Startjahr.
     year: "2022",
-    category: "Video Studiobau",
     categories: ["studiobau"],
-    kicker: "/ Case Study /",
     // ⚠️ Dieser Text ist nach Stichworten des Users formuliert („komplettes
     // Studio gebaut und betrieben, dort finden sämtliche Produktionen und
     // Live-Streams statt"), nicht von ihm geliefert. Bewusst kurz gehalten:
@@ -248,9 +237,7 @@ export const CASES: CaseStudy[] = [
     project: "KI Avatar",
     // Veröffentlichung: 2026.
     year: "2026",
-    category: "Video AI",
     categories: ["artificial-intelligence"],
-    kicker: "/ Case Study /",
     summary:
       "Wie gibt man einem Chatbot ein Gesicht – glaubwürdig, sympathisch, und mit exakt derselben Stimme wie am Telefon?\n\n" +
       "Für die BarmeniaGothaer haben wir genau das für ihren Chatbot „Stella“ umgesetzt: von der Charakter- und Location-Auswahl über die Feinjustierung von Outfit und Farbkontrast bis zur fertigen KI-Videoproduktion.\n\n" +
@@ -277,9 +264,7 @@ export const CASES: CaseStudy[] = [
     year: "2026",
     // `branded-entertainment` seit 13.11.2026: der Rohtext der neuen
     // Leistungsseite nennt diese Doku als ihr Beispiel.
-    category: "Video Produktion · Video Branded Entertainment",
     categories: ["video-produktion", "branded-entertainment"],
-    kicker: "/ Case Study /",
     summary:
       "Die MERKUR GROUP ist ein führender Anbieter im europäischen Glücksspielmarkt und darüber hinaus weltweit tätig.\n\n" +
       "Seit 2025 vollzieht die Gruppe einen tiefgreifenden Change-Prozess, der sich unter anderem auch auf die interne Spiele-Entwicklung auswirkt. Im Auftrag von Aufsichtsrat und Vorstand haben wir über einen Zeitraum von mehr als zwölf Monaten zwei Entwickler-Teams aus dem österreichischen Graz und dem ostwestfälischen Lübbecke intensiv bei der Entwicklung von zwei neuen Spielen begleitet.\n\n" +
@@ -299,7 +284,7 @@ export const CASES: CaseStudy[] = [
     // allen drei Stellen, also auch auf der Startseite
     // (`/selected-work/merkur-lighthouse.webp`). Kein Text im Bild: das
     // 4:5-Raster auf /work schneidet mittig auf Kessel und Kugel, die
-    // Leistungsseite und das Case-Fenster zeigen es ungeschnitten. Ein eigenes
+    // Leistungsseite und die Case-Seite zeigen es ungeschnitten. Ein eigenes
     // `poster` gibt es deshalb nicht mehr. Original: `assets/masters/work/`.
     image: { src: "/work/merkur-lighthouse.webp", alt: "MERKUR Lighthouse — Doku über den Change-Prozess" },
     credits: [
@@ -316,9 +301,7 @@ export const CASES: CaseStudy[] = [
     project: "Mockumentary zur SBV-Wahl",
     year: "2026",
     // `branded-entertainment` seit 13.11.2026, wie `merkur-lighthouse`.
-    category: "Video Produktion · Video Branded Entertainment",
     categories: ["video-produktion", "branded-entertainment"],
-    kicker: "/ Case Study /",
     summary:
       "Inklusion trifft Comedy: Die Schwerbehindertenvertretung übernimmt eine wichtige Aufgabe in Unternehmen und Dienststellen. Um Beschäftigte für dieses Ehrenamt zu gewinnen, braucht es vor allem eines: einen Zugang, der Berührungsängste abbaut und Lust darauf macht, selbst Verantwortung zu übernehmen.\n\nIm Stil einer Mockumentary à la The Office haben wir für die BIH einen Motivationsfilm entwickelt, der das Thema mit trockenem Humor, starken Figuren und viel Gespür für den ganz normalen Büroalltag erzählt. Im Mittelpunkt steht Martin. Seine Kolleginnen und Kollegen halten ihn für genau den Richtigen, um sich als SBV zur Wahl zu stellen. Martin selbst muss sich mit diesem Gedanken allerdings erst einmal anfreunden. Zwischen gut gemeinten Überredungsversuchen, skeptischen Blicken in die Kamera und herrlich unangenehmen Büromomenten erkennt er nach und nach, wie viel er in diesem Amt für andere bewegen kann.\n\nGemeinsam mit unserer Partneragentur CW Haarfeld haben wir das Projekt von der ersten Idee bis zum fertigen Film realisiert. Aus dem inhaltlichen Ansatz entwickelten wir das Drehbuch und übersetzten die Geschichte anschließend in ein detailliertes Shootingboard. Parallel entstand mit dem Casting, der Auswahl der Motive sowie der Gestaltung von Set und Requisite nach und nach Martins Bürowelt.\n\nDie Mockumentary haben wir konsequent wie eine fiktionale Kurzfilmproduktion umgesetzt. Denn hier entscheidet das Timing: ein zu langer Blick, eine kleine Irritation, eine beiläufige Geste oder ein schief hängendes Türschild. Was leicht und spontan wirkt, ist bis ins Detail entwickelt und präzise inszeniert.\n\nEntstanden ist ein unterhaltsamer Kampagnenfilm, der ein komplexes Thema leicht und zugänglich vermittelt und gleichzeitig zeigt, wie wichtig die Schwerbehindertenvertretung ist. Der Film ist Teil des umfangreichen Informationsangebots der BIH zur SBV-Wahl und wurde mit Untertiteln sowie in einer Fassung mit Audiodeskription veröffentlicht.",
     // Aus der Projektbeschreibung abgeleitet — jeder Punkt steht dort wörtlich.
@@ -333,7 +316,7 @@ export const CASES: CaseStudy[] = [
     ],
     video: "https://www.youtube.com/watch?v=F2H8z1DMiBk",
     // Titelbild ist das YouTube-Thumbnail (1280×720). Kein eigenes `poster`
-    // nötig: 16:9 passt im Case-Fenster, und das 4:5-Raster auf /work schneidet
+    // nötig: 16:9 passt auf der Case-Seite, und das 4:5-Raster auf /work schneidet
     // mittig auf den Protagonisten — geprüft.
     image: { src: "/work/cwh-bih-sbv-wahl.webp", alt: "CWH | BIH — Mockumentary zur SBV-Wahl" },
     credits: [
@@ -343,7 +326,7 @@ export const CASES: CaseStudy[] = [
       { role: "Projektkoordination", name: "Marie Hill, Marco Gromotka" },
     ],
     // Reihenfolge ist Layout: Position 1 läuft über die volle Breite (16:9),
-    // 2 und 3 stehen im Case-Fenster nebeneinander (4:5). ⚠️ Das erste Bild ist
+    // 2 und 3 stehen auf der Case-Seite nebeneinander (4:5). ⚠️ Das erste Bild ist
     // deshalb schon als 16:9 abgelegt und **von oben** geschnitten — die Quelle
     // ist 4:3, und der mittige Beschnitt des `wide`-Rahmens hat beiden Personen
     // die Gesichter gekappt (geprüft).
@@ -359,9 +342,7 @@ export const CASES: CaseStudy[] = [
     project: "Imagefilm „Tag und Nacht“",
     // Veröffentlichung: Frühjahr 2026.
     year: "2026",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Der Flughafen Köln Bonn ist mehr als ein Ort für Passagiere – durch seinen 24-Stunden-Betrieb ist er auch ein zentraler Knotenpunkt für die weltweite Luftfracht. Genau diese beiden Geschäftsfelder, Passagier- und Frachtverkehr, stehen im Mittelpunkt unseres Imagefilms.\n\n" +
       "Nach 2017 konnten wir uns auch im Pitch um den neuen Imagefilm 2025 durchsetzen. Im Nachgang haben wir den Flughafen umfassend beraten. Das Ergebnis: die Produktion von zwei Filmen für drei Zielgruppen. Der hier gezeigte Film ist die „informative Basis“ – für Kunden (Passagiere und Fracht) und Besucher des Flughafens. Ein weiterer Film zeigt in einer szenischen und emotionalen Umsetzung die Bedeutung des wichtigen Verkehrsknotenpunkts für die Region.\n\n" +
@@ -413,9 +394,7 @@ export const CASES: CaseStudy[] = [
     // freier String und wird nur angezeigt, nie gerechnet. Die Metazeile liest
     // sich damit „DMEXCO 2026 · seit 2018".
     year: "seit 2018",
-    category: "Video Produktion · Video Event Content",
     categories: ["video-produktion", "event-content"],
-    kicker: "/ Case Study /",
     summary:
       "Die DMEXCO öffnet wieder die Pforten in Köln und Marketeers aus der ganzen Welt schauen vorbei. Seit 2018 betreuen wir die DMEXCO jedes Jahr als Videopartner für die Bühnen – ob rein virtuell oder live vor Ort.\n\n" +
       "Diesmal waren es rekordverdächtige 17 Bühnen parallel mit mehr als 1.100 Speakern, aufgezeichnet an zwei Messetagen. Das Material steht schon unmittelbar nach Messeende den Nutzern zur Verfügung. Über 65 makerinnen und maker waren dafür drei Tage vor Ort, mit dem Aufbau haben wir schon am Montag begonnen.\n\n" +
@@ -453,9 +432,7 @@ export const CASES: CaseStudy[] = [
     client: "Generali Köln Marathon 2026",
     project: "Live-Streaming (seit 2014)",
     year: "2026",
-    category: "Video Event Content",
     categories: ["event-content"],
-    kicker: "/ Case Study /",
     // ⚠️ „über 40 Kolleginnen und Kollegen" aus der Lieferung ist auf Hinweis
     // des Users korrigiert: knapp 30, inklusive Fahrern und Maske. Die Reichweite
     // („mehr als 100.000 Zuschauer online") ist **bewusst draußen** — in der
@@ -492,9 +469,7 @@ export const CASES: CaseStudy[] = [
     project: "Imagespot und diverse Erklärvideos",
     // Veröffentlichung: August 2025.
     year: "2025",
-    category: "Video Produktion · Video Motion Design",
     categories: ["video-produktion", "video-motion-design"],
-    kicker: "/ Case Study /",
     summary:
       "Die Thermengruppe Josef Wund ist ein führender Anbieter von Wellness-Einrichtungen in Deutschland.\n\n" +
       "make/c hat schon mehrere innovative Wellnessangebote für den Kunden in Bewegtbildprojekten festgehalten. Hier geht es um das immersive Erlebnis „Breathing Planet“ der Thermen & Badewelt Sinsheim. In dieser Anwendung verbinden sich Technologie, Kunst und Natur auf eindrucksvolle Weise – Entschleunigung garantiert!\n\n" +
@@ -507,8 +482,7 @@ export const CASES: CaseStudy[] = [
       { role: "Postproduktion", name: "Jason Philipp" },
     ],
     // Making-of-Fotos vom Dreh (User-Lieferung 14.09.2026). Reihenfolge zählt:
-    // bei drei Bildern läuft das erste über beide Spalten (`CaseModal`), also
-    // steht dort das Querformat.
+    // das erste ist das Querformat.
     gallery: [
       { src: "/work/wundholding-gallery-1.webp", alt: "Thermengruppe Josef Wund — Kamera vor der raumhohen Erdprojektion des „Breathing Planet“", ratio: "wide" },
       { src: "/work/wundholding-gallery-2.webp", alt: "Thermengruppe Josef Wund — Kameramann richtet die Kamera in der Therme ein", ratio: "standard" },
@@ -521,9 +495,7 @@ export const CASES: CaseStudy[] = [
     project: "Kinospot und Social Media Spot „Dinosaurier in Köln“",
     // Veröffentlichung: Mai 2025.
     year: "2025",
-    category: "Video Produktion · Video AI",
     categories: ["video-produktion", "artificial-intelligence"],
-    kicker: "/ Case Study /",
     summary:
       "Die Dinos kommen wieder nach Köln – nach 65 Millionen Jahren… Doch auf ihrem Weg in den Zoo, wo sie in einer Langzeitausstellung zu bewundern sind, müssen sie zuerst durch die Innenstadt…\n\n" +
       "Was noch vor kurzer Zeit einen großen Aufwand im Bereich VFX und Motion Design nach sich gezogen hätte, geht dank modernster KI-Technologie heute einfacher, schneller, günstiger und auch besser.\n\n" +
@@ -544,9 +516,7 @@ export const CASES: CaseStudy[] = [
     project: "Imagefilm und 7 Produktvideos",
     // Veröffentlichung: Juni 2025 (stand vorher auf 2024).
     year: "2025",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Die MERKUR Gruppe hat ihren Außenauftritt grundlegend erneuert. Dabei soll Bewegtbild eine wesentliche Rolle spielen. Das haben wir wörtlich genommen und MERKUR auch im Video optisch „neu erfunden“.\n\n" +
       "Über ein Jahr hat die Vorbereitung gedauert, angefangen mit einem weißen Blatt Papier und der großen Frage: Wie kann man sieben auch optisch sehr unterschiedliche Geschäftsbereiche visuell attraktiv in Szene setzen? Die Lösung: Wir haben einen sehr dynamischen, kurzen und emotionalen Imagefilm entwickelt und daraus sieben weitere Produktvideos abgeleitet.\n\n" +
@@ -554,13 +524,13 @@ export const CASES: CaseStudy[] = [
       "Als Videoagentur haben wir hier eine umfassende Kreativ- und Beratungsleistung abgeliefert und einen komplexen Produktions- und Postproduktionsprozess intern durchgeführt. Dazu gehörten auch KI-gesteuerte Prozesse, aufwändige 3D-Grafiken und ein professionelles Color Grading.",
     services: ["Creative Direction", "Konzept & Story", "Regie & Produktion", "Postproduktion", "Social Adaptions"],
     video: "https://www.youtube.com/watch?v=-kbigMenDpM",
-    // Eines der sieben Produktvideos. Steht im Case-Fenster unter dem Text
+    // Eines der sieben Produktvideos. Steht auf der Case-Seite unter dem Text
     // als „Weiteres Video“ — siehe `secondaryVideos` in ./types.ts.
     secondaryVideos: [
       {
         url: "https://www.youtube.com/watch?v=jV5H2FSu5Mg",
         // Standbild ist das YouTube-Thumbnail, aber **lokal** abgelegt — direkt
-        // von ytimg.com geladen ginge sonst schon beim Öffnen des Fensters eine
+        // von ytimg.com geladen ginge sonst schon beim Öffnen der Seite eine
         // Anfrage an Google raus.
         poster: { src: "/work/merkur-video-2.webp", alt: "MERKUR — Produktvideo" },
       },
@@ -586,9 +556,7 @@ export const CASES: CaseStudy[] = [
     project: "Konzeption und Bau eines Corporate Studios",
     // Veröffentlichung: 2023.
     year: "2023",
-    category: "Video Studiobau",
     categories: ["studiobau"],
-    kicker: "/ Case Study /",
     summary:
       "DB Schenker ist ein global tätiger Logistikkonzern mit Sitz vor der Haustür unseres Essener Standortes. Wunsch des Kunden war der Bau eines multifunktionsfähigen, hybriden Studios, ausgelegt auf Selbstfahrerbetrieb im Alltag.\n\n" +
       "make/c konnte im Pitch mit seinem hybriden, leanen und ganzheitlichen Ansatz überzeugen. Wir haben das ganze Projekt von der Nutzung her gedacht und mit unserer langjährigen Content- und Technikexpertise aus einer Hand umgesetzt. Unsere 3D-Visualisierung aus den frühen Konzepttagen deckt sich mit der späteren Umsetzung bis in viele Details.\n\n" +
@@ -611,14 +579,12 @@ export const CASES: CaseStudy[] = [
     project: "Imagetrailer Insights Center",
     // Veröffentlichung: 2023.
     year: "2023",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       // ⚠️ Hier stand bis 24.08.2026 ein zweiter Absatz „Sie müssen den Inhalt
       // von reCAPTCHA laden, um das Formular abzuschicken…" — Consent-Text der
       // alten Portfolio-Seite, den der Import 08/2026 mit eingesammelt hat. Er
-      // war sichtbar im Case-Fenster und speiste die `CreativeWork.description`
+      // war sichtbar auf der Case-Seite und speiste die `CreativeWork.description`
       // in der `ItemList` von /work. Entfernt; kein Ersatztext, weil es keinen
       // gibt.
       "Das Insights Center von KPMG steht für Top-Beratung im Bereich KI, Digitalisierung und Advanced Analytics. Doch wie lassen sich diese abstrakten Themen bildstark und dynamisch wie in einem Musikvideo umsetzen? Hier konnten wir unserer Kreativität freien Lauf lassen. Ein Blick in die Umsetzung lohnt sich.",
@@ -636,9 +602,7 @@ export const CASES: CaseStudy[] = [
     project: "3D Animation „Katalog“",
     // Veröffentlichung: 2023.
     year: "2023",
-    category: "Video Motion Design",
     categories: ["video-motion-design"],
-    kicker: "/ Case Study /",
     summary:
       "Unter der Marke „FORMAT Tools for Professionals“ produziert die Wuppertaler Firma E/D/E Werkzeuge für echte Profis. Zur Bewerbung des neuen Katalogs sollten ausgewählte Werkzeuge emotional und hochwertig in Szene gesetzt werden. Das Video wird als Header auf der Website und zur Social-Media-Bewerbung eingesetzt.\n\nmake/c hat im ersten Schritt 3D-Modelle der Werkzeuge erstellt und diese im zweiten Schritt emotional in Szene gesetzt – in Verbindung mit dem Katalog. Der Kunde ist happy und wir entsprechend auch!",
     services: ["3D-Rendering der Werkzeuge", "Animation in 3D"],
@@ -655,9 +619,7 @@ export const CASES: CaseStudy[] = [
     project: "Werbespot",
     // Veröffentlichung: Juni 2023.
     year: "2023",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Sommer, Sonne, Zieglers „Zeitgeist“. Ein Getränk, das Lust auf Sommer macht. Wir durften für unseren Partner Storymachine aus Berlin diesen Spot realisieren. Das Timing war wie immer bei Produktionen sportlich, die Anforderungen an den Cast und die Locations ebenso.\n\n" +
       "Das maker-Team hat sich der Aufgabe gestellt und binnen kürzester Zeit diesen Spot geplant, organisiert, produziert und postproduziert. Die Creation kommt von Storymachine. Neben dem unten verlinkten Spot haben wir natürlich noch Cut-downs für alle gängigen Social-Media-Kanäle angefertigt.\n\n" +
@@ -665,7 +627,7 @@ export const CASES: CaseStudy[] = [
     services: ["Casting", "Location-Scouting", "Produktion", "Postproduktion"],
     // ⚠️ Watch-Form, **nicht** der Vimeo-Einbettcode: `VideoFacade` baut den
     // iframe selbst — erst nach dem Klick und mit `dnt=1`. Der gelieferte
-    // <iframe>+player.js würde schon beim Öffnen des Fensters laden und die
+    // <iframe>+player.js würde schon beim Öffnen der Seite laden und die
     // Zwei-Klick-Lösung samt Abschnitt 7 der Datenschutzerklärung aushebeln.
     video: "https://vimeo.com/838986402",
     image: { src: "/work/zeitgeist.webp", alt: "Ziegler Zeitgeist — Werbespot" },
@@ -680,7 +642,7 @@ export const CASES: CaseStudy[] = [
       },
     ],
     // Beide Quellen sind exakt 16:9 — deshalb zweimal `wide` und kein Beschnitt.
-    // Bei zwei Bildern stehen sie im Case-Fenster nebeneinander.
+    // Bei zwei Bildern stehen sie auf der Case-Seite nebeneinander.
     gallery: [
       { src: "/work/zeitgeist-gallery-1.webp", alt: "Ziegler Zeitgeist — Kameramann im Pool beim Nachtdreh", ratio: "wide" },
       { src: "/work/zeitgeist-gallery-2.webp", alt: "Ziegler Zeitgeist — Set im Park mit Kamerawagen und Cast", ratio: "wide" },
@@ -692,9 +654,7 @@ export const CASES: CaseStudy[] = [
     project: "StrategieGarten",
     // Veröffentlichung: Juni 2023.
     year: "2023",
-    category: "Video Strategie · Video Event Content",
     categories: ["video-strategie", "event-content"],
-    kicker: "/ Case Study /",
     summary:
       "Seit 2020 dürfen wir bereits die jährlichen Kommunikationsformate der ZURICH Versicherung zur „Strategie 2023“ als Content- und Konzept-Partner begleiten.\n\n" +
       "Nach einer „Late-Night-Show“, einer „digitalen Musical-Inszenierung“ war es in diesem Jahr der „ZURICH Strategiegarten“. Angelehnt an den ZDF-Fernsehgarten fand die Veranstaltung für über 2.000 Mitarbeiterinnen und Mitarbeiter bei uns gegenüber im legendären Kölner Tanzbrunnen statt.\n\n" +
@@ -726,9 +686,7 @@ export const CASES: CaseStudy[] = [
     project: "Augmented Reality App",
     // Produktionsjahr: 2023.
     year: "2023",
-    category: "Video Produktion · Video Event Content",
     categories: ["video-produktion", "event-content"],
-    kicker: "/ Case Study /",
     summary:
       "Durch die Entwicklung einer speziellen Augmented-Reality-App können die Besucher der diesjährigen BUGA sechs Kunstwerke von Horst Hamann, ausgestellt von der MVV Mannheim, zum Leben erwecken und sehen durch ihr Handykamerabild Tänzer/innen, die innerhalb und außerhalb des Kunstwerkes performen.\n\nWir haben das künstlerische Konzept dazu entwickelt, die App programmiert und die Aufnahmen mit den Tänzern produziert und choreographiert. Mit Hilfe der App werden die Kunstwerke mit tänzerischen Szenen ergänzt und erwecken die Fotografien „zum Leben“.",
     image: { src: "/work/mvv-energie-ag-buga-ar-app.webp", alt: "MVV Energie AG — Augmented Reality App zur BUGA 2023" },
@@ -743,9 +701,7 @@ export const CASES: CaseStudy[] = [
     project: "KI Chatbot „Dr. KI“",
     // Veröffentlichung: 2023.
     year: "2023",
-    category: "Video Event Content · Video AI",
     categories: ["event-content", "artificial-intelligence"],
-    kicker: "/ Case Study /",
     summary:
       "In Zusammenarbeit mit dem Institut für Künstliche Intelligenz der Uniklinik in Marburg haben wir einen interaktiven, KI-gesteuerten virtuellen Arzt-Avatar entwickelt. Dieser greift auf eine eigens entwickelte künstliche Intelligenz zurück und kann medizinische Fragen fachlich fundiert beantworten und eine Konversation in Echtzeit und in jeder gewünschten Sprache mit den Nutzern führen.\n\nDiese Mechanik ist nach unserem Wissen bisher einzigartig und kann auf alle möglichen Use-Cases auch außerhalb der Medizin übertragen werden. Sprecht uns an. Uns gibt es sogar (noch) in echt ☺",
     image: { src: "/work/buga-2023-ki-chatbot.webp", alt: "Bundesgartenschau 2023 — KI Chatbot „Dr. KI“" },
@@ -761,9 +717,7 @@ export const CASES: CaseStudy[] = [
     // 2023 → 2022, **vom User bestätigt** (25.08.2026). Der Text nennt selbst
     // das „OBI Gartenmagazin 2022".
     year: "2022",
-    category: "Video Motion Design",
     categories: ["video-motion-design"],
-    kicker: "/ Case Study /",
     summary:
       "Seit einigen Jahren begleiten wir schon mit der Agentur NJU zusammen die Digital-Signage-Aktivitäten von OBI. In dem Zusammenhang sind schon viele Grafiken und Videos bei uns entstanden. Dazu gehört auch dieser Trailer fürs OBI Gartenmagazin 2022. Hier verbinden wir After Effects mit normalem Bewegtbild und machen aus einem vermeintlich statischen Katalog einen echten Hingucker.",
     // Hinweis: das Video heißt bei Vimeo „HEY OBI" und ist am 12.04.2024
@@ -788,9 +742,7 @@ export const CASES: CaseStudy[] = [
     project: "Imagefilm",
     // Veröffentlichung: 2023.
     year: "2023",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Die Masco Group ist ein international tätiges Unternehmen mit Hauptsitz in Italien. In Zusammenarbeit mit unserem langjährigen Technikpartner Qvest Media haben wir diesen Brandfilm umgesetzt. Masco Group hatte sich zuvor einen neuen „Look“ und eine neue Brand Identity geschaffen und seinen „Purpose“ und seine „Mission“ nachgeschärft. All das sollte in dem neuen Film verarbeitet werden.\n\n" +
       "make/c hat das Konzept und das Storyboard entwickelt sowie das Video postproduziert – in enger Abstimmung mit Qvest Media und Masco Group.",
@@ -816,9 +768,7 @@ export const CASES: CaseStudy[] = [
     project: "Workshop „Videos selber drehen und schneiden“",
     // Durchführung: 2023.
     year: "2023",
-    category: "Video Strategie",
     categories: ["video-strategie"],
-    kicker: "/ Case Study /",
     summary:
       "Manchmal ist es das Budget, manchmal der Zeitdruck: In Unternehmen steigt der Bedarf, selber Videocontent produzieren zu können. Was vor einigen Jahren noch undenkbar schien, vermitteln wir heute als Basiswissen in einem eintägigen Workshop.\n\nDie Hürden sind denkbar niedrig, schließlich hat jede/r sein Handy immer dabei. Aber auch wenn das Handy in der Theorie tolle Videos produziert, so sieht es in der Praxis doch oft anders aus. Bildformat, Bildaufbau, Hintergrund, Audio, … Es gibt viele Gründe, die ein Video im Ergebnis schlecht machen können. Und vieles davon ist ganz einfach zu vermeiden.\n\n" +
       "Durch unsere langjährige Erfahrung im Bereich Bewegtbildproduktion sind wir euer kompetenter Partner und vermitteln euch zuerst ein theoretisches Grundgerüst von „Worauf muss ich bei der Kamera-Perspektive achten?“ über „Welches Format eignet sich für welche Social-Media-Seite?“ bis zu „Wie betreibe ich Visual Storytelling?“.\n\n" +
@@ -837,9 +787,7 @@ export const CASES: CaseStudy[] = [
     project: "Erklärfilmreihe",
     // Veröffentlichung: 2023.
     year: "2023",
-    category: "Video Produktion · Video Motion Design",
     categories: ["video-produktion", "video-motion-design"],
-    kicker: "/ Case Study /",
     summary:
       "Für diese Erklärfilmreihe haben wir eine eigene Handschrift entwickelt, da wir wegwollten von dem 08/15-Erklärfilm-Stil. Nach ersten Testläufen in unserem Parkhaus waren der Kunde und wir sofort begeistert.\n\n" +
       "Am Ende haben wir die fünf Videos in einem Greenscreen-Studio mit einem echten Auto und echten Darstellern gedreht und in der Postproduktion entsprechend verfremdet und mit Motion Graphics in eine stilisierte Landschaft versetzt. Die Soundeffekte unterstützen die oft beklemmenden Botschaften eindrucksvoll.\n\n" +
@@ -849,7 +797,7 @@ export const CASES: CaseStudy[] = [
     video: "https://www.youtube.com/watch?v=D73J23W1pdM",
     // Zweites der fünf Videos, unter dem Text als „Weiteres Video". ⚠️ Das
     // Standbild ist das YouTube-Thumbnail, aber **lokal** abgelegt — direkt von
-    // img.youtube.com geladen ginge sonst schon beim Öffnen des Fensters eine
+    // img.youtube.com geladen ginge sonst schon beim Öffnen der Seite eine
     // Anfrage an Google raus und die Zwei-Klick-Lösung wäre ausgehebelt.
     secondaryVideos: [
       {
@@ -870,9 +818,7 @@ export const CASES: CaseStudy[] = [
     // ⚠️ 2023 → 2022: Projektinfo des Users sagt „Produktionsjahr: 2022", und
     // der Text nennt den Festakt selbst „In 2022".
     year: "2022",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Schon seit 2020 arbeiten wir immer wieder für die renommierte Atlantik-Brücke in Berlin. In 2022 stand der Festakt zum 70-jährigen Jubiläum mit vielen prominenten Weggefährten an.\n\nWir durften in Form eines Rück- und Ausblicks die Geschichte und Bedeutung der Atlantik-Brücke filmisch in Szene setzen. Dafür standen uns viele renommierte Interviewpartner auf beiden Seiten des Atlantiks zur Verfügung.\n\n" +
       "Da die Umsetzung auf Grund dünner Bewegtbildarchiv-Lage nicht so ganz einfach war, haben wir mit After-Effects-Templates einen einheitlichen, hochwertigen und zeitgemäßen Rahmen entwickelt.",
@@ -886,9 +832,7 @@ export const CASES: CaseStudy[] = [
     client: "SIMon Mobile",
     project: "Instagram & Facebook Kampagne",
     year: "2022",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Der süße Waschbär SIMON ist das Testimonial der jungen Vodafone-Marke „SIMon Mobile“. Als Werbepartner der AdAlliance für das „Sommerhaus der Stars“ wollte sich SIMON gerne selber einen Eindruck vom „Sommerhaus“ machen.\n\nWir haben SIMON dabei mit der Kamera begleitet. Er hat in alle Ecken geschaut und das Haus für die Stars freigegeben…",
     image: { src: "/work/simon-mobile.webp", alt: "SIMon Mobile — Instagram & Facebook Kampagne" },
@@ -898,9 +842,7 @@ export const CASES: CaseStudy[] = [
     client: "BDSI",
     project: "Twitter Videos",
     year: "2022",
-    category: "Video Motion Design",
     categories: ["video-motion-design"],
-    kicker: "/ Case Study /",
     summary:
       "Seit einigen Jahren dürfen wir regelmäßig süße Videos machen – für den BDSI. Das aktuellste Projekt ist eine Reihe von Twitter-Videos, die der BDSI fortlaufend postet.\n\nHierfür haben wir auf Basis des Kunden-CDs ein Motion-Graphics-Design entwickelt und adaptieren es für die jeweilige kurze Story. So kann der BDSI schnell und wirkungsvoll aktuelle Themen der Branche per Video kommunizieren.",
     video: "https://www.youtube.com/watch?v=ql_WuGraClg",
@@ -911,9 +853,7 @@ export const CASES: CaseStudy[] = [
     client: "High-Tech Gründerfonds",
     project: "High-Tech Gründerfonds Start-Up Stories",
     year: "2022",
-    category: "Video Strategie · Video Produktion",
     categories: ["video-strategie", "video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Was macht euer Start-up aus? Warum habt Ihr es gegründet? Welche Tipps könnt Ihr anderen mit auf den Weg geben? Diese Fragen sind für junge Start-ups, wie sie der High-Tech Gründerfonds berät, essenziell und vielfältig.\n\nDaher produzieren wir eine Reihe kurzer Clips mit erfolgreichen Gründer/innen, die von ihrer Start-up-Journey berichten. Extra hierfür haben wir ein stark stilisiertes Format mit einer durchgängigen „Dual-Tone-Beleuchtung“ und eingeblendeten Interviewfragen im „Billboard-Stil“ entwickelt. Die Umsetzung ist eher aus dem Musikvideo-Bereich bekannt und erzeugt visuelle Aufmerksamkeit und einen modernen Look.",
     video: "https://www.youtube.com/watch?v=cuIqtmjkPzQ",
@@ -924,9 +864,7 @@ export const CASES: CaseStudy[] = [
     client: "Greentech Festival",
     project: "Live-Streaming und Stage Video Produktionen",
     year: "2022",
-    category: "Video Event Content",
     categories: ["event-content"],
-    kicker: "/ Case Study /",
     summary:
       "Das Greentech-Festival von Nico Rosberg feiert 2022 schon 15-jähriges Jubiläum. Vieles war in diesem Jahr neu – z. B. die Location auf dem alten Flughafengelände in Tegel und auch der Partner für die (Live-)Videoproduktionen: make/c.\n\nMit über 30 Personen aus Berlin und Köln waren wir fast eine Woche vor Ort und konnten viele beeindruckende Innovationen aus der Greentech-Welt kennenlernen. Höhepunkt war sicher die glamouröse Verleihung der Greentech Awards.",
     video: "https://www.youtube.com/watch?v=VcMqbNpX5pk",
@@ -937,9 +875,7 @@ export const CASES: CaseStudy[] = [
     client: "GOTHAER Versicherung",
     project: "Social Media Spot",
     year: "2022",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Ein Job in der Versicherungsbranche? Klingt langweilig, kann aber ganz schön spannend sein. Und viele Vorteile für Arbeitnehmer/innen gibt es auch noch. Aber wie zeigt man das in einem Spot, der Lust auf mehr macht und nicht „more of the same“ ist?\n\nWir haben eine Kreation entwickelt, die bekannte Elemente der Dating-Welt aufgreift und spielerisch und mit einer Prise Humor auf die Job-Möglichkeiten bei der Gothaer hinweist.",
     image: { src: "/work/gothaer-versicherung.webp", alt: "GOTHAER Versicherung — Social Media Spot" },
@@ -949,9 +885,7 @@ export const CASES: CaseStudy[] = [
     client: "Toyota",
     project: "Cross & Quer",
     year: "2022",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Im September 2021 ging es mit Jan Köppen und seinem filmenden Kumpel „Jimmie“ auf einen Roadtrip. „Cross und Quer“ durch Deutschland war die Aufgabenstellung und zeigt, wie schön es vor der eigenen Haustür sein kann.\n\nWir haben entsprechende Locations in der Eifel, im Weltkulturerbe Mittelrheintal und in Bonn gefunden. Dazu entsprechende Storyboards entwickelt und unser Team mit einer Sony FX6, Sony FX3 und einer Drohne ausgestattet. Die Stimmung war – anders als das Wetter – durchgehend gut.",
     image: { src: "/work/toyota-cross-und-quer.webp", alt: "Toyota — Cross & Quer" },
@@ -961,9 +895,7 @@ export const CASES: CaseStudy[] = [
     client: "Anuga",
     project: "Live-Streams und Trailer",
     year: "2022",
-    category: "Video Event Content",
     categories: ["event-content"],
-    kicker: "/ Case Study /",
     summary:
       "Als Live-Streaming-Partner der Koelnmesse durften wir im Jahr 2021 u. a. die Weltleitmesse für die Lebensmittel- und Getränkeindustrie „Anuga“ produzieren. An 10 Tagen mehr als 100 Speaker von 6 Bühnen mit ca. 74 Stunden Programm.\n\nAußerdem haben wir in Form eines Trailers einen kurzweiligen und informativen Rückblick auf die erfolgreiche und hybride „Anuga“ 2021 hergestellt. Die Messe findet alle zwei Jahre statt und der Trailer sorgt jetzt schon für große Vorfreude auf die nächste „Anuga“ im Jahr 2023.",
     video: "https://www.youtube.com/watch?v=bhiYsZTc7t4",
@@ -974,9 +906,7 @@ export const CASES: CaseStudy[] = [
     client: "ALDI",
     project: "Retail Campaign Assets",
     year: "2023",
-    category: "Video Produktion",
     categories: ["video-produktion"],
-    kicker: "/ Case Study /",
     summary:
       "Für ALDI wurden Hero-Assets und Content-Cuts entwickelt, die kanalübergreifend funktionieren und gleichzeitig den Markencharakter konsequent transportieren.",
     services: ["Kampagnenkonzept", "Produktion", "Postproduktion", "Format-Adaption", "Rollout Support"],
@@ -991,6 +921,8 @@ export const CASES: CaseStudy[] = [
 // die Seite ist statisch.
 const sortYear = (c: CaseStudy) => (/^\d{4}$/.test(c.year) ? Number(c.year) : new Date().getFullYear());
 CASES.sort((a, b) => sortYear(b) - sortYear(a));
+
+export const CASE_SLUGS = CASES.map((c) => c.slug);
 
 const BY_SLUG = new Map(CASES.map((c) => [c.slug, c]));
 

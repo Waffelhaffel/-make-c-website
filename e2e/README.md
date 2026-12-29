@@ -44,8 +44,8 @@ läuft: beide schreiben nach `.next/`.
 
 | Datei | Checks | Deckt ab |
 |---|---|---|
-| `verify-fix.mjs` | 20 | Die drei Scroll-Bugs von 08/2026: Momentum beim Navigieren, Zurück-Position, Anker von Unterseiten. Dazu Modal-Lock und Konsole über alle Routen. |
-| `verify-anchor.mjs` | 8 | Deep-Link mit Hash, Anker aus Seitenmenü und Header, Filter und Case-Fenster auf `/work`, alle Sektionen sichtbar im flachen Fenster |
+| `verify-fix.mjs` | 19 | Die drei Scroll-Bugs von 08/2026: Momentum beim Navigieren, Zurück-Position, Anker von Unterseiten. Dazu Scroll-Lock im Menü und Konsole über alle Routen. |
+| `verify-anchor.mjs` | 8 | Deep-Link mit Hash, Anker aus Seitenmenü und Header, Filter und Kachel-Klick auf `/work`, alle Sektionen sichtbar im flachen Fenster |
 | `journey.mjs` | 4 | Der vom Nutzer beschriebene Weg: scrollen, Kachel klicken, zurück — mit echtem Mausrad, Desktop und Mobile |
 | `leistungen-weg.mjs` | 12 | Nach dem Entfall der Übersichtsseite: `#service` als Ziel von Nav, Brotkrume und 404, plus die 307 von `/leistungen` |
 | `selected-work.mjs` | 10 | Die sechs Selected-Work-Kacheln samt Weg zur Case-Seite und zurück, das Raster auf `/work`, Kategoriefilter, Mobile |

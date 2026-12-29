@@ -8,14 +8,13 @@ import type Lenis from "lenis";
  *
  * Warum überhaupt: `document.body.style.overflow = "hidden"` hält Lenis **nicht** auf.
  * Lenis scrollt programmatisch über `wrapper.scrollTo({ behavior: "instant" })` und
- * ignoriert `overflow` am Body vollständig. Gemessen: bei offenem Case-Fenster
- * scrollte der Hintergrund per Mausrad neben der Karte von y=300 auf y=2700.
+ * ignoriert `overflow` am Body vollständig. Gemessen: bei offenem Dialog
+ * scrollte der Hintergrund per Mausrad von y=300 auf y=2700.
  * Wirksam ist nur `lenis.stop()` — gestoppt ruft Lenis auf Wheel-/Touch-Events
  * `preventDefault()` auf.
  *
- * Und warum gezählt: Header-Menü und Case-Fenster sind zwei unabhängige Schreiber
- * auf dieselbe Eigenschaft. Vorher hob das Schließen des Menüs den Lock des
- * offenen Case-Fensters mit auf (`overflow` bedingungslos auf "unset").
+ * Gezählt, damit zwei offene Dialoge sich nicht gegenseitig entsperren. Seit dem
+ * Ende der Case-Fenster (29.12.2026) sperrt nur noch das Header-Menü.
  */
 
 /**
@@ -47,7 +46,7 @@ export function registerLenis(lenis: Lenis | null) {
   instance = lenis;
   // Eine neu erzeugte Instanz ist immer ungestoppt und muss einen bestehenden
   // Lock erben. Passiert real, wenn jemand „Bewegung reduzieren" bei offenem
-  // Case-Fenster umschaltet: Lenis wird dann neu aufgebaut, der Lock steht noch.
+  // Menü umschaltet: Lenis wird dann neu aufgebaut, der Lock steht noch.
   applyLenisState();
 }
 

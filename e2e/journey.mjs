@@ -94,15 +94,15 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   await ctx.close();
 }
 
-// === Modal: Link im Modal (Lock + Navigation) ===============================
+// === Offenes Seitenmenü: navigieren, danach muss Scrollen wieder gehen ======
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(`${BASE}/work`, { waitUntil: "networkidle" });
   await sleep(1300);
-  await p.evaluate(() => document.querySelector(".grid button")?.click());
+  await p.evaluate(() => document.querySelector('button[aria-label="Menü öffnen"]')?.click());
   await sleep(900);
-  // Über das Header-Logo navigieren, während das Modal offen ist
+  // Über das Header-Logo navigieren, während das Menü offen ist
   await p.evaluate(() => document.querySelector('header a[href="/"]')?.click());
   await sleep(2400);
   const r = await p.evaluate(async () => {
@@ -116,7 +116,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 300); await sleep(30); }
   await sleep(1200);
   const rad = await p.evaluate(() => window.scrollY);
-  check("modal-offen-dann-navigiert", r.url === "/" && r.overflow === "" && rad > 600, { ...r, nachMausrad: rad });
+  check("menue-offen-dann-navigiert", r.url === "/" && r.overflow === "" && rad > 600, { ...r, nachMausrad: rad });
   await ctx.close();
 }
 

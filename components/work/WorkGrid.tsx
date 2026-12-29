@@ -6,12 +6,10 @@ import Image from "next/image";
 
 import type { CaseStudy } from "@/lib/content/types";
 import { WORK_CATEGORIES } from "@/lib/content/workCategories";
-import { CaseModal } from "@/components/work/CaseModal";
-import { CaseMorph, CaseOpener } from "@/components/work/CaseOpener";
-import { useCaseModal } from "@/components/work/useCaseModal";
+import { CaseLink, CaseMorph } from "@/components/work/CaseLink";
 
 type WorkGridProps = {
-  caseStudies: CaseStudy[];
+  caseStudies: Pick<CaseStudy, "slug" | "client" | "project" | "categories" | "image" | "imagePosition">[];
 };
 
 const ALL = "*";
@@ -29,10 +27,6 @@ const ALL = "*";
 const ABOVE_THE_FOLD = 12;
 
 export function WorkGrid({ caseStudies }: WorkGridProps) {
-  // `caseStudies` mitgeben schaltet den Deep-Link `?case=<slug>` frei — die
-  // alten `/portfolio/<slug>/`-Adressen leiten hierher um. Nur hier, nicht in
-  // SelectedWork/ServiceCases.
-  const { activeCase, openCase, closeCase } = useCaseModal(caseStudies);
   const [active, setActive] = useState<string>(ALL);
 
   // Nur Kategorien anbieten, die tatsächlich belegt sind — ein Filter, der auf
@@ -107,9 +101,8 @@ export function WorkGrid({ caseStudies }: WorkGridProps) {
             }}
             className="group relative"
           >
-            <CaseOpener
-              item={item}
-              onOpen={openCase}
+            <CaseLink
+              slug={item.slug}
               className="block w-full text-left aspect-[4/5] bg-white/5 border border-white/5 rounded-sm overflow-hidden relative"
             >
               {/* Die erste Reihe stellt den LCP: `priority` erzeugt dafür ein
@@ -146,8 +139,8 @@ export function WorkGrid({ caseStudies }: WorkGridProps) {
                   gilt schlicht das bisherige Verhalten. */}
               <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 hyphens-auto [hyphenate-limit-chars:10_4_4]">
                 {/* Nur der Kunde — **das Jahr steht seit 01.09.2026 nicht mehr
-                    auf der Kachel** (User-Entscheidung), sondern erst in der
-                    Metazeile des Case-Fensters (`CaseModal.tsx`). `year` bleibt
+                    auf der Kachel** (User-Entscheidung), sondern erst in den
+                    Eckdaten der Case-Seite. `year` bleibt
                     am Datensatz: es trägt weiter den 2022-Schnitt und seit
                     17.11.2026 die Sortierung (`lib/content/cases.ts`). Wer es
                     hier wieder einsetzt, holt sich auch das „seit 2018" des
@@ -162,7 +155,7 @@ export function WorkGrid({ caseStudies }: WorkGridProps) {
                   {item.project}
                 </h2>
               </div>
-            </CaseOpener>
+            </CaseLink>
           </motion.div>
         ))}
       </div>
@@ -172,8 +165,6 @@ export function WorkGrid({ caseStudies }: WorkGridProps) {
           Zu dieser Kategorie gibt es noch keine Referenz.
         </p>
       )}
-
-      <CaseModal caseData={activeCase} onClose={closeCase} />
     </>
   );
 }
@@ -184,7 +175,7 @@ type FilterChipProps = {
   onClick: () => void;
 };
 
-// Pillen-Form wie die Leistungs-Tags im Case-Fenster, damit /work kein eigenes
+// Pillen-Form wie die Leistungs-Tags auf der Case-Seite, damit /work kein eigenes
 // Formenvokabular bekommt.
 function FilterChip({ label, active, onClick }: FilterChipProps) {
   return (

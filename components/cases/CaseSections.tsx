@@ -9,9 +9,9 @@ import { MixedHeadline } from "@/components/ui/MixedHeadline";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { PillButton } from "@/components/ui/PillButton";
 import { Swoosh } from "@/components/ui/Swoosh";
-import { CaseMorph } from "@/components/work/CaseOpener";
+import { CaseLink, CaseMorph } from "@/components/work/CaseLink";
 import { VideoFacade } from "@/components/work/VideoFacade";
-import { CASE_PAGES, casePagePath, type CasePage } from "@/lib/content/casePages";
+import { CASE_PAGES, type CasePage } from "@/lib/content/casePages";
 import type { CaseGalleryItem, CaseStudy } from "@/lib/content/types";
 import { WORK_CATEGORIES } from "@/lib/content/workCategories";
 import { getServicePage, servicePagePath } from "@/lib/leistungen";
@@ -112,13 +112,14 @@ export function CaseNumbers({ numbers }: Pick<CasePage, "numbers">) {
   // Alle Zahlen gleich groß; die längste („41.500") muss in ihre Spalte passen.
   const laenge = Math.max(...numbers.map((n) => n.value.length));
   const vier = numbers.length === 4;
+  const spalten = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" }[numbers.length];
   return (
     <div className="relative bg-makec-dark">
       <Swoosh className="absolute left-1/2 top-0 z-10 w-[clamp(12rem,25vw,30.5rem)] -translate-x-1/2 -translate-y-1/2 text-white" />
       <MotionSection className="bg-makec-blue py-20 md:py-32">
         <dl
           style={{ "--n": laenge } as CSSProperties}
-          className={`${RAHMEN} grid grid-cols-1 gap-y-6 md:gap-x-6 md:gap-y-14 ${vier ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}
+          className={`${RAHMEN} grid grid-cols-1 gap-y-6 md:gap-x-6 md:gap-y-14 ${spalten}`}
         >
           {numbers.map((n) => (
             // Handy: Zeile mit Linie, Zahl links, Beschriftung rechts. Ab md eine Spalte je Zahl.
@@ -126,7 +127,7 @@ export function CaseNumbers({ numbers }: Pick<CasePage, "numbers">) {
               key={n.label}
               className="flex items-end justify-between gap-4 border-t border-white/30 pt-6 md:flex-col md:items-start md:justify-start md:gap-0 md:border-0 md:pt-0"
             >
-              <dt className="order-2 text-right font-garamond text-[clamp(1.375rem,1.1rem+1vw,2.25rem)] font-semibold italic leading-[1.05] text-white md:mt-3 md:text-left">
+              <dt className="order-2 min-w-0 hyphens-auto text-right font-garamond text-[clamp(1.375rem,1.1rem+1vw,2.25rem)] font-semibold italic leading-[1.05] text-white md:mt-3 md:text-left">
                 {n.label}
               </dt>
               <dd className="order-1 font-gotham font-bold text-white">
@@ -226,6 +227,29 @@ export function CaseStory({ absaetze, bilder }: { absaetze: string[]; bilder: Ca
   );
 }
 
+/** Kundenzitat, zentriert im Kasten wie auf der Startseite. ⚠️ Fremdrede: Wortlaut nicht ändern. */
+export function CaseQuote({ quote }: Pick<CaseStudy, "quote">) {
+  if (!quote) return null;
+  return (
+    <MotionSection className="bg-makec-dark py-16 md:py-32">
+      <div className={RAHMEN}>
+        <figure className="mx-auto max-w-[1080px] border border-white/10 bg-white/[0.035] px-6 py-12 text-center sm:px-12 md:py-20">
+          <span aria-hidden="true" className="block font-garamond text-[4.5rem] leading-none text-white/20">
+            &ldquo;
+          </span>
+          <blockquote className="mx-auto mt-4 max-w-[40ch] text-balance font-gotham text-[clamp(1.25rem,1rem+1vw,1.875rem)] font-light leading-[1.45] text-white">
+            {quote.text}
+          </blockquote>
+          <figcaption className="mt-8 font-gotham text-meta">
+            <span className="block font-semibold text-white">{quote.author}</span>
+            {quote.role && <span className="mt-1 block text-white/60">{quote.role}</span>}
+          </figcaption>
+        </figure>
+      </div>
+    </MotionSection>
+  );
+}
+
 export function CaseMoreVideos({ item }: { item: CaseStudy }) {
   const videos = item.secondaryVideos ?? [];
   if (videos.length === 0) return null;
@@ -285,7 +309,7 @@ export function CaseCredits({ item }: { item: CaseStudy }) {
   );
 }
 
-/** Zwei weitere Cases mit eigener Seite, randlos wie „Selected Work". */
+/** Zwei weitere Cases, randlos wie „Selected Work". */
 export function CaseRelated({ cases }: { cases: CaseStudy[] }) {
   return (
     <section className="bg-makec-dark pt-16 md:pt-32">
@@ -294,12 +318,11 @@ export function CaseRelated({ cases }: { cases: CaseStudy[] }) {
       </div>
       <div className="grid md:grid-cols-2">
         {cases.map((c) => {
-          const bild = CASE_PAGES[c.slug].hero ?? c.image;
+          const bild = CASE_PAGES[c.slug]?.hero ?? c.image;
           return (
-            <Link
+            <CaseLink
               key={c.slug}
-              href={casePagePath(c.slug)}
-              data-cursor="VIEW"
+              slug={c.slug}
               className="group relative block aspect-[4/3] overflow-hidden sm:aspect-video"
             >
               <CaseMorph slug={c.slug}>
@@ -318,7 +341,7 @@ export function CaseRelated({ cases }: { cases: CaseStudy[] }) {
                   {c.project}
                 </h3>
               </div>
-            </Link>
+            </CaseLink>
           );
         })}
       </div>

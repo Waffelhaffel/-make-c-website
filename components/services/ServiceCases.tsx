@@ -1,26 +1,17 @@
-"use client";
-
 import Image from "next/image";
 
 import { Magnetic } from "@/components/ui/Magnetic";
 import { MixedHeadline } from "@/components/ui/MixedHeadline";
 import { PillButton } from "@/components/ui/PillButton";
-import { CaseModal } from "@/components/work/CaseModal";
-import { CaseMorph, CaseOpener } from "@/components/work/CaseOpener";
-import { useCaseModal } from "@/components/work/useCaseModal";
+import { CaseLink, CaseMorph } from "@/components/work/CaseLink";
 import type { CaseStudy } from "@/lib/content/types";
 
 type ServiceCasesProps = {
   caseStudies: CaseStudy[];
 };
 
-/**
- * Drei kuratierte Cases am Fuß der Leistungsseite. Kachel-Verhalten
- * (eigene Seite oder Fenster) wie in SelectedWork und WorkGrid über `CaseOpener`.
- */
+/** Drei kuratierte Cases am Fuß der Leistungsseite. */
 export function ServiceCases({ caseStudies }: ServiceCasesProps) {
-  const { activeCase, openCase, closeCase } = useCaseModal();
-
   if (caseStudies.length === 0) return null;
 
   return (
@@ -33,15 +24,12 @@ export function ServiceCases({ caseStudies }: ServiceCasesProps) {
         />
 
         {/* `items-start` (17.11.2026): ohne zieht das Raster alle Kacheln auf
-            die Höhe der höchsten, und ein `<button>` zentriert seinen Inhalt
-            dann senkrecht — eine Kachel mit kürzerem Titel rutschte mit Bild
-            nach unten (Branded Entertainment 18 px, Partner für Agenturen 36 px). */}
+            die Höhe der höchsten. */}
         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((item) => (
-            <CaseOpener
+            <CaseLink
               key={item.slug}
-              item={item}
-              onOpen={openCase}
+              slug={item.slug}
               className="group relative block w-full text-left"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
@@ -64,7 +52,7 @@ export function ServiceCases({ caseStudies }: ServiceCasesProps) {
                   {item.project}
                 </h3>
               </div>
-            </CaseOpener>
+            </CaseLink>
           ))}
         </div>
 
@@ -77,8 +65,6 @@ export function ServiceCases({ caseStudies }: ServiceCasesProps) {
           </Magnetic>
         </div>
       </div>
-
-      <CaseModal caseData={activeCase} onClose={closeCase} />
     </section>
   );
 }

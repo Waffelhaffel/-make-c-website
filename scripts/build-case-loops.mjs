@@ -5,7 +5,7 @@
  *   node scripts/build-case-loops.mjs merkur …   # nur diese
  *
  * Quelle:  assets/masters/ (gitignored) — Showreel, Header-Video, Leistungs-Loops
- * Ziel:    public/work-loops/<case-slug>.mp4   → `page.loop` in lib/content/cases.ts
+ * Ziel:    public/work-loops/<case-slug>.mp4   → `loop: true` in lib/content/casePages.ts
  *
  * ⚠️ **Welche Szene zu welchem Case gehört, ist nachgesehen, nicht geraten**
  * (28.12.2026): jede Szene wurde gegen den Film des Cases bzw. dessen Standbilder
@@ -36,6 +36,7 @@ const REEL = "showreel/Makec_Showreel_260827.mp4";
 const REEL_ALT = "showreel/showreel-bis-20260901.mp4";
 const STUDIO = "leistungen-loops/Makec_Web_Loop_Studiobau.mp4";
 const MOTION = "leistungen-loops/Makec_Web_Loop_MotionDesign.mp4";
+const AI = "leistungen-loops/Makec_Web_Loop_AI.mp4";
 const BRANDED = "leistungen-loops/Makec_Web_Loop_BrandedEntertainment.mp4";
 
 const WIDTH = 1600;
@@ -91,6 +92,13 @@ const MAPPING = {
     { von: REEL_ALT, ab: 18.44, bis: 19.24 },
     { von: REEL_ALT, ab: 7.84, bis: 8.4 },
   ],
+  // Triceratops an der S-Bahn-Station Ehrenfeld: die Szene aus dem Dino-Spot.
+  "koelner-zoo": [{ von: AI, ab: 3.04, bis: 4.0, langsam: 3 }],
+  // Weißer Yaris Cross mit Fahrrad am Heck, derselbe Wagen wie auf dem Teamfoto.
+  "toyota-cross-und-quer": [
+    { von: REEL, ab: 12.08, bis: 12.6, langsam: 3 },
+    { von: REEL, ab: 12.68, bis: 13.2, langsam: 3 },
+  ],
 };
 
 /** Slug → [Quelle, Sekunde] je Standbild. */
@@ -101,6 +109,8 @@ const STANDBILDER = {
   "fom-studio": [[STUDIO, 1.3], [STUDIO, 2.1]],
   telekom: [[HEADER, 7.9], [MOTION, 4.7]],
   "format-tools-katalog": [[HEADER, 14.8], [MOTION, 3.0]],
+  "koelner-zoo": [[AI, 3.4]],
+  "toyota-cross-und-quer": [[REEL, 12.3], [REEL, 12.96]],
 };
 
 fs.mkdirSync(OUT, { recursive: true });

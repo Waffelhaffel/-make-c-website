@@ -82,8 +82,10 @@ export type OrgLocation = {
 export const ORG = {
   name: "make/c",
   legalName: "make/c video content marketing GmbH",
+  // Steht wörtlich in JSON-LD und llms.txt. „Videoagentur" ist der Suchbegriff,
+  // unter dem make/c gefunden werden will (User, 29.12.2026).
   description:
-    "make/c ist eine Agentur für Videoproduktion und Video-Marketing mit Standorten in Köln und Essen.",
+    "make/c ist eine Videoagentur mit Standorten in Köln und Essen. Seit 2015 berät, entwickelt und produziert make/c Videos für Unternehmen und Marken: Videostrategie, Imagefilm, Branded Entertainment, Motion Design, Event-Video und Livestream, KI-Video und Studiobau.",
   email: "info@make-c.de",
   /**
    * Zentrale Rufnummer. Wird an drei Stellen ausgegeben: Kontakt-Sektion
@@ -109,8 +111,10 @@ export const ORG = {
       street: "Picassoplatz 1",
       postalCode: "50679",
       region: "Nordrhein-Westfalen",
-      latitude: 50.9345,
-      longitude: 6.9721,
+      // Aus dem Google-Unternehmensprofil (29.12.2026). Bis dahin lagen beide
+      // Standorte 1–2 km daneben.
+      latitude: 50.94325,
+      longitude: 6.97131,
       // Dieselbe Nummer wie `ORG.telephone` — die sichtbare Kontaktzeile und die
       // strukturierten Daten müssen übereinstimmen (NAP-Konsistenz). Seit
       // 13.08.2026 ist das eine Kölner Festnetznummer, die Ortsvorwahl passt
@@ -122,8 +126,8 @@ export const ORG = {
       street: "Sigsfeldstraße 5",
       postalCode: "45141",
       region: "Nordrhein-Westfalen",
-      latitude: 51.4633,
-      longitude: 7.0309,
+      latitude: 51.47381,
+      longitude: 7.00394,
     },
   ] satisfies OrgLocation[],
 };
@@ -227,8 +231,22 @@ export function organizationGraph() {
         "@type": ["Organization", "ProfessionalService"],
         "@id": ORGANIZATION_ID,
         name: ORG.name,
+        // So heißt der Eintrag bei Google Maps, plus die Schreibweise ohne „/".
+        alternateName: ["make/c die video agentur", "makec"],
         legalName: ORG.legalName,
         description: ORG.description,
+        foundingDate: "2015",
+        knowsAbout: [
+          "Videoproduktion",
+          "Videostrategie",
+          "Imagefilm",
+          "Branded Entertainment",
+          "Motion Design",
+          "Eventvideo",
+          "Livestreaming",
+          "KI-Video",
+          "Studiobau",
+        ],
         url: SITE_URL,
         email: ORG.email,
         telephone: ORG.telephone,
@@ -316,9 +334,7 @@ export function faqGraph(faq: { question: string; answer: string }[]) {
 /**
  * Übersichtsseite mit einer Liste von Arbeiten (aktuell nur /work).
  *
- * `url` tragen nur die Cases mit eigener Seite (`lib/content/casePages.ts`,
- * seit 28.12.2026); bei den übrigen, die im Fenster aufgehen, wäre es ein Link
- * ins Nichts. `CreativeWork` statt `VideoObject`, weil uns für letzteres
+ * `CreativeWork` statt `VideoObject`, weil uns für letzteres
  * die Pflichtangaben (`contentUrl`, `uploadDate`) fehlen.
  */
 export function collectionPageGraph(params: {

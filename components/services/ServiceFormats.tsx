@@ -15,7 +15,7 @@ type ServiceFormatsProps = {
  *
  * ⚠️ Bewusst **anders als die Case-Kacheln** (`ServiceCases`) und getrennt von
  * ihnen: Kasten im Stil der Testimonial-Karten statt freistehendem Bild, Link
- * nach außen statt Case-Fenster. Es sind keine make/c-Cases — User-Vorgabe:
+ * nach außen statt Case-Seite. Es sind keine make/c-Cases — User-Vorgabe:
  * „nicht kleinreden, aber es muss auch wahr sein".
  *
  * Reine Links: vor dem Klick geht keine Anfrage an den Sender, die Bilder

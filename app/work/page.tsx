@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { PillButton } from "@/components/ui/PillButton";
 import { WorkGrid } from "@/components/work/WorkGrid";
-import { casePagePath, hasCasePage } from "@/lib/content/casePages";
+import { casePagePath } from "@/lib/content/casePages";
 import { CASES } from "@/lib/content/cases";
 import { breadcrumbGraph, collectionPageGraph, pageMetadata } from "@/lib/seo";
 
@@ -15,14 +15,12 @@ const META_DESCRIPTION =
   "Ausgewählte Video-Projekte von make/c: Imagefilme, Kampagnen, Dokumentationen und Social Content für Marken und Unternehmen.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Referenzen",
+  title: "Video-Referenzen aus Köln & Essen",
   description: META_DESCRIPTION,
   path: "/work",
 });
 
 export default function WorkPage() {
-  const caseStudies = CASES;
-
   return (
     <>
       <JsonLd
@@ -36,10 +34,10 @@ export default function WorkPage() {
           name: "Referenzen",
           description: META_DESCRIPTION,
           path: "/work",
-          items: caseStudies.map((item) => ({
+          items: CASES.map((item) => ({
             name: item.project,
             description: item.summary,
-            path: hasCasePage(item.slug) ? casePagePath(item.slug) : undefined,
+            path: casePagePath(item.slug),
           })),
         })}
       />
@@ -59,7 +57,13 @@ export default function WorkPage() {
             </ol>
           </nav>
 
-          <WorkGrid caseStudies={caseStudies} />
+          {/* Nur was die Kachel zeigt: sonst wandern alle Case-Texte ein zweites
+              Mal als Props in die Seite. */}
+          <WorkGrid
+            caseStudies={CASES.map(({ slug, client, project, categories, image, imagePosition }) => ({
+              slug, client, project, categories, image, imagePosition,
+            }))}
+          />
 
           {/* Abgang für Agenturen. Box-Variante wie an „Alle Referenzen
               anzeigen" in SelectedWork.tsx — derselbe Grund (Button steht auf

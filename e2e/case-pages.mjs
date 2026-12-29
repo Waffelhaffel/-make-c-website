@@ -3,14 +3,13 @@
  * Der Text wird gegen `lib/content/cases.ts` geprüft, nicht gegen eine Kopie hier.
  */
 import { chromium, sleep, BASE, CHROME } from "./config.mjs";
-import { CASES } from "../lib/content/cases.ts";
-import { CASE_PAGES, CASE_PAGE_SLUGS } from "../lib/content/casePages.ts";
+import { CASES, CASE_SLUGS } from "../lib/content/cases.ts";
+import { CASE_PAGES } from "../lib/content/casePages.ts";
 
 const rows = [];
 const check = (n, ok, d) => { rows.push({ n, ok, d }); console.log(`${ok ? "OK  " : "FAIL"}  ${n}  ${JSON.stringify(d)}`); };
 const glatt = (s) => s.replace(/\s+/g, " ").trim();
 const fall = (slug) => CASES.find((c) => c.slug === slug);
-const OHNE_SEITE = CASES.find((c) => !(c.slug in CASE_PAGES)).slug;
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 
@@ -27,7 +26,7 @@ const jeSeite = async (liste, optionen, fn) => {
 // 1–3) Je Seite: Text wörtlich, Verweise, Konsole, keine fremden Hosts --------
 {
   const text = [], fremd = [], konsole = [], verweise = [];
-  await jeSeite(CASE_PAGE_SLUGS, { viewport: { width: 1440, height: 900 } }, async (slug, p) => {
+  await jeSeite(CASE_SLUGS, { viewport: { width: 1440, height: 900 } }, async (slug, p) => {
     p.on("console", (m) => { if (["error", "warning"].includes(m.type())) konsole.push(`${slug}: ${m.text().slice(0, 140)}`); });
     p.on("pageerror", (e) => konsole.push(`${slug}: ${String(e).slice(0, 140)}`));
     p.on("request", (r) => { if (/^https?:/.test(r.url()) && !r.url().startsWith(BASE)) fremd.push(`${slug}: ${r.url().slice(0, 90)}`); });
@@ -39,12 +38,14 @@ const jeSeite = async (liste, optionen, fn) => {
       links: [...document.querySelectorAll("main a")].map((a) => a.getAttribute("href")),
     }));
     const c = fall(slug);
-    const soll = [c.client, c.project, ...c.summary.split("\n\n"), ...(c.credits ?? []).flatMap((x) => [x.role, x.name ?? x.value]), ...(c.services ?? [])];
+    const soll = [c.client, c.project, ...c.summary.split("\n\n"), ...(c.credits ?? []).flatMap((x) => [x.role, x.name ?? x.value]), ...(c.services ?? []), c.quote?.text, c.quote?.author, c.quote?.role];
     const fehlt = soll.filter(Boolean).filter((s) => !ist.text.includes(glatt(s)));
-    if (res.status() !== 200 || fehlt.length || c.quote) text.push({ slug, status: res.status(), fehlt, quote: !!c.quote });
-    if (!CASE_PAGES[slug].related.every((r) => r !== slug && r in CASE_PAGES && ist.links.includes(`/work/${r}`))) verweise.push(slug);
+    if (res.status() !== 200 || fehlt.length) text.push({ slug, status: res.status(), fehlt });
+    // Zwei andere Cases; stehen sie von Hand in CASE_PAGES, dann genau diese.
+    const andere = new Set(ist.links.filter((l) => /^\/work\/./.test(l) && l !== `/work/${slug}` && CASE_SLUGS.includes(l.slice(6))));
+    if (andere.size !== 2 || !(CASE_PAGES[slug]?.related ?? []).every((r) => andere.has(`/work/${r}`))) verweise.push(slug);
   });
-  check("1-text-woertlich", text.length === 0, { seiten: CASE_PAGE_SLUGS.length, abweichend: text });
+  check("1-text-woertlich", text.length === 0, { seiten: CASE_SLUGS.length, abweichend: text });
   check("1-verweise-auf-andere-cases", verweise.length === 0, { fehlend: verweise });
   check("2-keine-fremden-hosts", fremd.length === 0, { fremd: fremd.slice(0, 4) });
   check("3-konsole", konsole.length === 0, { konsole: konsole.slice(0, 4) });
@@ -53,7 +54,7 @@ const jeSeite = async (liste, optionen, fn) => {
 // 4) Kein Text läuft aus dem Bild oder in den Nachbarn (gemessen am Text selbst) -
 {
   const raus = [];
-  await jeSeite(CASE_PAGE_SLUGS, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, async (slug, p) => {
+  await jeSeite(CASE_SLUGS, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, async (slug, p) => {
     await p.goto(`${BASE}/work/${slug}`, { waitUntil: "load" });
     for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 900 });
@@ -116,33 +117,31 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["han
   await ctx.close();
 }
 
-// 7–9) Alte Adressen, ?case= und Cases ohne eigene Seite ------------------------
+// 7–9) Alte Adressen, ?case= und das Raster auf /work ---------------------------
 {
   const ziel = async (pfad) => { const r = await fetch(BASE + pfad, { redirect: "manual" }); return `${r.status} ${(r.headers.get("location") ?? "").replace(BASE, "")}`; };
   const falsch = [];
   for (const [von, nach] of [
-    ...CASE_PAGE_SLUGS.map((s) => [`/portfolio/${s}`, `/work/${s}`]),
+    ...CASE_SLUGS.map((s) => [`/portfolio/${s}`, `/work/${s}`]),
     ["/portfolio/zieglers-zeitgeist", "/work/zeitgeist"],
     ["/portfolio/thermengruppe-josef-wund", "/work/wundholding"],
     ["/portfolio/bih", "/work/cwh-bih-sbv-wahl"],
-    [`/portfolio/${OHNE_SEITE}`, `/work?case=${OHNE_SEITE}`],
+    ["/portfolio/gibt-es-nicht-mehr", "/work"],
   ]) { const z = await ziel(von); if (z !== `308 ${nach}`) falsch.push({ von, z }); }
   check("7-alte-portfolio-adressen", falsch.length === 0, { falsch });
 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(`${BASE}/work?case=merkur`, { waitUntil: "networkidle" });
-  await p.waitForURL("**/work/merkur", { timeout: 4000 }).catch(() => {});
-  const mitSeite = new URL(p.url()).pathname;
-  await p.goto(`${BASE}/work?case=${OHNE_SEITE}`, { waitUntil: "networkidle" });
-  await sleep(900);
-  const fenster = await p.evaluate(() => !!document.querySelector('[role="dialog"][aria-modal="true"]'));
-  check("8-case-parameter", mitSeite === "/work/merkur" && fenster, { mitSeite, ohneSeite: OHNE_SEITE, fenster });
+  const bekannt = new URL(p.url()).pathname;
+  await p.goto(`${BASE}/work?case=gibt-es-nicht`, { waitUntil: "networkidle" });
+  const unbekannt = new URL(p.url()).pathname;
+  check("8-case-parameter", bekannt === "/work/merkur" && unbekannt === "/work", { bekannt, unbekannt });
 
   await p.goto(`${BASE}/work`, { waitUntil: "networkidle" });
-  const kacheln = await p.evaluate(() => ({ links: document.querySelectorAll('main .grid a[href^="/work/"]').length, knoepfe: document.querySelectorAll("main .grid button").length }));
-  const ohne = (await fetch(`${BASE}/work/${OHNE_SEITE}`)).status;
-  check("9-uebrige-behalten-das-fenster", kacheln.links === CASE_PAGE_SLUGS.length && kacheln.knoepfe === CASES.length - CASE_PAGE_SLUGS.length && ohne === 404, { ...kacheln, ohneSeite: ohne });
+  const links = await p.evaluate(() => [...document.querySelectorAll('main .grid a[href^="/work/"]')].map((a) => a.getAttribute("href")));
+  const tot = (await fetch(`${BASE}/work/gibt-es-nicht`)).status;
+  check("9-jede-kachel-fuehrt-auf-ihre-seite", links.join() === CASE_SLUGS.map((s) => `/work/${s}`).join() && tot === 404, { links: links.length, unbekannterSlug: tot });
   await ctx.close();
 }
 

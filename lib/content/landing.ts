@@ -197,6 +197,44 @@ export const LANDING: LandingContent = {
     quoteLine2: 'POWER OF MOVING IMAGES.”',
   },
 
+  // Antworten für Google und KI-Suchen (User, 29.12.2026: „muss dann auch mal
+  // make/c stehen", gesucht nach „video agentur köln"). Jede steht für sich und
+  // nennt make/c beim Namen. ⚠️ Nur Angaben, die an anderer Stelle der Seite
+  // stehen: Zahlen aus `stats`, Preis und Drehorte aus `lib/leistungen.ts`,
+  // Projekte aus `cases.ts`. Dort ändern heißt hier mitändern.
+  faq: [
+    {
+      question: "Was macht make/c als Videoagentur in Köln?",
+      answer:
+        "make/c ist eine Videoagentur mit Standorten in Köln und Essen. Seit 2015 berät, entwickelt und produziert make/c Videos für Unternehmen und Marken: von der Videostrategie über Imagefilm, Branded Entertainment, Motion Design, Eventvideo und Livestream bis zu KI-Video und dem Bau eigener Studios.",
+    },
+    {
+      question: "Für welche Unternehmen arbeitet make/c?",
+      answer:
+        "Zu den Kunden gehören der Flughafen Köln Bonn, die Telekom, die Koelnmesse, KPMG, ZURICH, BarmeniaGothaer, DB Schenker und die MERKUR GROUP. Jede Referenz hat auf make-c.de eine eigene Seite mit Aufgabe, Umsetzung und oft auch dem fertigen Film.",
+    },
+    {
+      question: "Produziert make/c auch Videos mit KI?",
+      answer:
+        "Ja. Unter dem Namen make/ai entstehen KI-Avatare, KI-generierte Clips und Mischformen aus Dreh und KI. Beispiele sind der KI-Avatar Stella für BarmeniaGothaer, die Dinosaurier in der Kölner Innenstadt für den Kölner Zoo und eine Live-Pressekonferenz mit Avataren zur Anuga FoodTec.",
+    },
+    {
+      question: "Was kostet ein Video bei make/c?",
+      answer:
+        "Der Preis hängt vor allem von Drehtagen, Teamgröße und Postproduktion ab, nicht von der Länge des Videos. make/c kalkuliert nach dem Briefing einen Festpreis, damit während der Produktion keine Überraschungen entstehen.",
+    },
+    {
+      question: "Wie groß ist make/c?",
+      answer:
+        "Im Firmennetzwerk von make/c arbeiten mehr als 100 feste Mitarbeiter. Entstanden sind bisher über 10.000 Videos in mehr als 3.000 Projekten.",
+    },
+    {
+      question: "Wo sitzt make/c und wo wird gedreht?",
+      answer:
+        "make/c sitzt am Picassoplatz 1 in Köln und in der Sigsfeldstraße 5 in Essen. Gedreht wird im Rheinland und im Ruhrgebiet, bundesweit und auf Anfrage auch international.",
+    },
+  ],
+
   contact: {
     kicker: "Unsere 2 Standorte von make/c",
     headlineLine1: "Der richtige Startpunkt",

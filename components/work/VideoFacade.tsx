@@ -183,5 +183,12 @@ export function VideoFacade({ videoUrl, posterUrl, alt }: VideoFacadeProps) {
     );
   }
 
-  return <div className={frameClass}>{facade}</div>;
+  // Case ohne Film: nur das Bild, ohne Play-Kreis.
+  return (
+    <div className={frameClass}>
+      {posterUrl && (
+        <Image src={posterUrl} alt={alt} fill className="object-cover" sizes="(max-width: 1180px) 100vw, 1180px" />
+      )}
+    </div>
+  );
 }

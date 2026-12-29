@@ -11,6 +11,11 @@ zum Nachschlagen, nicht als Arbeitsanweisung.
 
 ---
 
+- **Erledigt 29.12.2026 (alle Cases mit eigener Seite, Studio-Bilder, „Videoagentur Köln"):**
+  - **Alle 34 Cases haben eine Seite** unter `/work/<slug>`, das Fenster ist samt `CaseModal`, `useCaseModal` und `useFocusTrap` entfernt. Alte `/portfolio/<slug>`- und `/work?case=<slug>`-Adressen leiten auf die Seite, unbekannte auf `/work`. Neu: Zitat-Kasten, zwei Kopf-Videos (`koelner-zoo`, `toyota-cross-und-quer`), Zahlenblock für `anuga-live-stream` und `zurich-strategiegarten-2023`, unscharfer Start für vier kleine Bilder. Cases ohne Film zeigen keinen Play-Kreis. Aus `cases.ts` entfielen die ungenutzten Felder `kicker` und `category`; Texte unverändert.
+  - **Studiobau:** die zwei Set-Fotos zeigten einen Filmdreh, jetzt Einzelbilder aus dem Studiobau-Film (`studiobau-film-1/-2.webp`; neuer Name wegen Bild-Cache). Dasselbe zweite Bild auf „Partner für Agenturen".
+  - **SEO/GEO:** Startseite heißt „Videoagentur Köln & Essen: Videoproduktion & KI | make/c" (vorher weder Suchwort noch Ort), neuer Fragen-Block samt `FAQPage`, Firmendaten um Gründungsjahr, Leistungen und Schreibweisen ergänzt, Koordinaten beider Standorte korrigiert (lagen 1–2 km daneben), Sitemap 28 → 45 Adressen, `llms.txt` mit Fragen.
+  - **Geprüft** (Production-Build): `tsc`, `lint` grün, E2E 64/64. Checks auf das Fenster prüfen jetzt Case-Seite bzw. Menü.
 - **Erledigt 28.12.2026 (Handy-Korrekturen nach User-Sichtung):**
   - Zahlenblock der Case-Seiten: unter `md` jetzt eine Zeile je Zahl mit Linie, Zahl links, Beschriftung rechts (vorher alles links, rechts leer). Bei 320–767 px auf allen sieben Seiten mit Zahlen gemessen, kein Überlauf.
   - Welle an der Unterkante saß auf dem Handy über statt auf der Kante, weil `-mt-7` ein fester Wert ist, die Höhe der Welle aber mit der Breite wächst. Jetzt `-translate-y-1/2`, an allen vier Stellen (`Hero`, `SelectedWork`, `ServiceFacts`, `CaseNumbers`), bei 320–1920 px mittig auf der Kante.

@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
-import { CASE_PAGE_SLUGS } from "./lib/content/casePages";
+import { CASE_SLUGS } from "./lib/content/cases";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -96,11 +96,9 @@ const nextConfig: NextConfig = {
       { source: "/ruhrgebiet", destination: "/", permanent: true },
 
       // ── B · Referenzen ──────────────────────────────────────────────────
-      // 17 Cases haben seit 28.12.2026 eine eigene Seite, dorthin geht es direkt.
-      // Bei den übrigen öffnet `?case=<slug>` das Fenster auf /work — ausgewertet in
-      // `components/work/useCaseModal.ts`. Ein Slug ohne Case fällt still auf
-      // /work zurück; das betrifft die 2020/2021-Projekte aus dem Schnitt vom
-      // 12.08.2026 und `ihk-koeln`.
+      // Jeder Case hat seit 29.12.2026 eine eigene Seite, dorthin geht es direkt.
+      // Ein Slug ohne Case landet auf /work; das betrifft die 2020/2021-Projekte
+      // aus dem Schnitt vom 12.08.2026 und `ihk-koeln`.
       { source: "/portfolio/page/:n*", destination: "/work", permanent: true },
       // Drei Slugs heißen heute anders — von Hand vor den Auffang-Eintrag.
       { source: "/portfolio/zieglers-zeitgeist", destination: "/work/zeitgeist", permanent: true },
@@ -109,8 +107,16 @@ const nextConfig: NextConfig = {
       // ⚠️ `koeln-bonn-airport` läuft bewusst hier durch auf /work, nicht auf
       // `flughafen-koeln-bonn`: gleicher Kunde, aber zwei verschiedene Werke
       // (alt „Content Timelapse" 2020, neu Imagefilm „Tag und Nacht" 2026).
-      { source: `/portfolio/:slug(${CASE_PAGE_SLUGS.join("|")})`, destination: "/work/:slug", permanent: true },
-      { source: "/portfolio/:slug", destination: "/work?case=:slug", permanent: true },
+      { source: `/portfolio/:slug(${CASE_SLUGS.join("|")})`, destination: "/work/:slug", permanent: true },
+      { source: "/portfolio/:slug", destination: "/work", permanent: true },
+      // Bis 28.12.2026 öffnete `/work?case=<slug>` ein Fenster. Die Adressen sind
+      // geteilt worden und stecken als 308 in Browser-Caches.
+      {
+        source: "/work",
+        has: [{ type: "query", key: "case", value: `(?<slug>${CASE_SLUGS.join("|")})` }],
+        destination: "/work/:slug",
+        permanent: true,
+      },
       // Ältere Portfolio-Generation der alten Seite, teils noch http-only. Das
       // Slug-Schema passt zu keinem heutigen Case, deshalb gesammelt auf /work.
       { source: "/portfolio-item/:path*", destination: "/work", permanent: true },

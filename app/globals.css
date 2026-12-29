@@ -101,6 +101,14 @@ body {
   margin: 0 auto;
   padding: 4rem 0;
 }
+/* Kleine Bilder: höchstens so breit wie früher im Fenster. */
+.case-klein {
+  --w: min(92vw, 860px, calc((var(--stage) - 130px) * 16 / 9));
+}
+/* Ohne Film stünde sonst zweimal dasselbe Bild untereinander. */
+.case-ohne-film .case-player {
+  display: none;
+}
 .case-anker {
   position: absolute;
   top: var(--stage);
@@ -184,6 +192,13 @@ body {
   .case-schein {
     opacity: calc(var(--p) * 0.7);
   }
+  .case-ohne-film .case-player {
+    display: block;
+  }
+  /* Schärfe ziehen: aus der Unschärfe in den Rahmen. */
+  .case-klein .case-media img {
+    filter: blur(calc((1 - var(--p)) * min(12px, 1vw)));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (max-width: 767px) {
@@ -206,7 +221,7 @@ body {
   }
 }
 
-/* Übergang Kachel → Case-Seite (CaseMorph in CaseOpener.tsx) */
+/* Übergang Kachel → Case-Seite (CaseMorph in CaseLink.tsx) */
 ::view-transition {
   pointer-events: none;
 }

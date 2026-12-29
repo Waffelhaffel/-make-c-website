@@ -26,7 +26,8 @@ type ServiceBlocksProps = {
  *
  * Der Rahmen ist `aspect-[3/2]`, das native Seitenverhältnis aller
  * `leistungen-bilder/*-1.webp` (1600 × 1066/1067, gebaut von
- * `scripts/build-service-images.mjs`). Die Nummer ist `aria-hidden` — die
+ * `scripts/build-service-images.mjs`; nur das Studiobau-Bild ist 16:9 und wird
+ * seitlich beschnitten). Die Nummer ist `aria-hidden` — die
  * Zählung liefert die `<ol>` selbst.
  */
 export function ServiceBlocks({ blocks, image }: ServiceBlocksProps) {

@@ -18,7 +18,7 @@ import { BASE } from "./config.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 const SUITES = [
-  ["verify-fix.mjs", "Scrollverhalten, Modal-Lock, Konsole über alle Routen"],
+  ["verify-fix.mjs", "Scrollverhalten, Menü-Lock, Konsole über alle Routen"],
   ["verify-anchor.mjs", "Deep-Links, Anker aus Menü und Header, /work"],
   ["journey.mjs", "Vor und zurück zwischen Landing und Leistungsseiten"],
   ["leistungen-weg.mjs", "#service-Anker, Brotkrume, Weiterleitung von /leistungen"],

@@ -1,24 +1,12 @@
-"use client";
-
 import { SELECTED_WORK } from "@/lib/data";
 import Image from "next/image";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { MixedHeadline } from "@/components/ui/MixedHeadline";
 import { PillButton } from "@/components/ui/PillButton";
 import { Swoosh } from "@/components/ui/Swoosh";
-import { CaseModal } from "@/components/work/CaseModal";
-import { CaseMorph, CaseOpener } from "@/components/work/CaseOpener";
-import { useCaseModal } from "@/components/work/useCaseModal";
-import type { CaseStudy } from "@/lib/content/types";
+import { CaseLink, CaseMorph } from "@/components/work/CaseLink";
 
-type SelectedWorkProps = {
-  caseStudies: CaseStudy[];
-};
-
-export function SelectedWork({ caseStudies }: SelectedWorkProps) {
-  const { activeCase, openCase, closeCase } = useCaseModal();
-  const bySlug = new Map(caseStudies.map((c) => [c.slug, c]));
-
+export function SelectedWork() {
   return (
     <section id="work" className="relative bg-makec-dark">
       {/* Swoosh auf der Kante Dunkel → Blau. Vorher übernahm das die Insights-Section,
@@ -47,8 +35,6 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
       {/* Full-bleed Grid ohne Abstände (Figma 45:22–27, Kacheln ~960×538) */}
       <div className="grid grid-cols-1 md:grid-cols-2">
         {SELECTED_WORK.map((project) => {
-          const doc = project.caseSlug ? bySlug.get(project.caseSlug) : undefined;
-
           const tile = (
             <div className="w-full overflow-hidden bg-makec-dark relative aspect-[960/538]">
               <CaseMorph slug={project.caseSlug ?? project.name}>
@@ -81,18 +67,12 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
             </div>
           );
 
-          // Ohne passenden Case gibt es nichts zu öffnen: dann kein Link, kein
-          // data-cursor="VIEW" — sonst verspricht die Kachel eine Case-Ansicht,
-          // die nie aufgeht.
-          return doc ? (
-            <CaseOpener
-              key={project.name}
-              item={doc}
-              onOpen={openCase}
-              className="block w-full text-left group relative"
-            >
+          // Ohne Case gibt es keine Seite: dann kein Link und kein
+          // data-cursor="VIEW".
+          return project.caseSlug ? (
+            <CaseLink key={project.name} slug={project.caseSlug} className="block w-full text-left group relative">
               {tile}
-            </CaseOpener>
+            </CaseLink>
           ) : (
             <div key={project.name} className="block w-full group relative">
               {tile}
@@ -114,8 +94,6 @@ export function SelectedWork({ caseStudies }: SelectedWorkProps) {
           </PillButton>
         </Magnetic>
       </div>
-
-      <CaseModal caseData={activeCase} onClose={closeCase} />
     </section>
   );
 }

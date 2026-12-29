@@ -1,5 +1,6 @@
-import { CASE_PAGE_SLUGS, casePagePath } from "@/lib/content/casePages";
-import { getCasesBySlugs } from "@/lib/content/cases";
+import { casePagePath } from "@/lib/content/casePages";
+import { CASES } from "@/lib/content/cases";
+import { LANDING } from "@/lib/content/landing";
 import { SERVICE_PAGES, servicePagePath } from "@/lib/leistungen";
 import { ORG, SITE_URL, absoluteUrl } from "@/lib/seo";
 
@@ -18,7 +19,7 @@ export function GET() {
       `- [${page.h1Plain}](${absoluteUrl(servicePagePath(page.slug))}): ${page.definition}`
   ).join("\n\n");
 
-  const cases = getCasesBySlugs(CASE_PAGE_SLUGS)
+  const cases = CASES
     .map((c) => `- [${c.client}: ${c.project}](${absoluteUrl(casePagePath(c.slug))}): ${c.summary.split("\n\n")[0]}`)
     .join("\n");
 
@@ -26,7 +27,7 @@ export function GET() {
 
 > ${ORG.description}
 
-${ORG.legalName} produziert Bewegtbild für Unternehmen und Marken. Die beiden Standorte sind ${locations}. Gearbeitet wird bundesweit, die Projektsprache ist Deutsch. Kontakt: ${ORG.email}.
+${ORG.legalName} produziert Bewegtbild für Unternehmen und Marken. Die beiden Standorte sind ${locations}. Gearbeitet wird bundesweit, die Projektsprache ist Deutsch. Kontakt: ${ORG.email}, ${ORG.telephone}.
 
 ## Leistungen
 
@@ -35,6 +36,10 @@ ${services}
 ## Referenzen
 
 ${cases}
+
+## Häufige Fragen
+
+${LANDING.faq.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
 
 ## Wichtige Seiten
 

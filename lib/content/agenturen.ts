@@ -115,8 +115,8 @@ export const AGENTUR_PAGE = {
       alt: "Kameramann richtet eine Cinema-Kamera auf dem Stativ ein",
     },
     {
-      src: "/leistungen-bilder/studiobau-2.webp",
-      alt: "Kamera auf einer Fahrt über das Set eines eingerichteten Studios",
+      src: "/leistungen-bilder/studiobau-film-2.webp",
+      alt: "Fest installierte Scheinwerfer an der Decke eines Studios",
     },
   ] satisfies LocalImage[],
 

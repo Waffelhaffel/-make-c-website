@@ -51,9 +51,8 @@ export function HeaderClient({ settings }: HeaderClientProps) {
     return pathname === "/" ? href : `/${href}`;
   };
 
-  // Gezählter Lock statt direktem body.style.overflow: der schrieb bedingungslos
-  // "unset" und hob damit den Lock eines gleichzeitig offenen Case-Fensters mit
-  // auf. Er stoppt außerdem Lenis — sonst scrollt der Hintergrund weiter.
+  // `lockScroll` statt direktem body.style.overflow: es stoppt auch Lenis, sonst
+  // scrollt der Hintergrund weiter.
   useEffect(() => {
     if (!isOpen) return;
     lockScroll();

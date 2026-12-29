@@ -177,6 +177,7 @@ export type LandingContent = {
   approach: LandingApproach;
   testimonials: LandingTestimonials;
   about: LandingAbout;
+  faq: { question: string; answer: string }[];
   contact: LandingContact;
 };
 
@@ -194,10 +195,8 @@ export type CaseCredit = {
 };
 
 /**
- * Kundenzitat im Case-Fenster. Bis 25.08.2026 standen die drei vorhandenen
- * Zitate mangels Feld im `summary` und wurden dadurch wie normale Absätze
- * gesetzt — als Zitat waren sie nicht zu erkennen (User-Hinweis 25.08.2026).
- * `CaseModal` rendert sie jetzt als eigene, zentrierte Box.
+ * Kundenzitat, auf der Case-Seite ein eigener, zentrierter Kasten: als normaler
+ * Absatz war es nicht als Zitat zu erkennen (User-Hinweis 25.08.2026).
  *
  * ⚠️ Der Wortlaut ist Fremdrede: nicht kürzen, nicht glätten, nicht übersetzen
  * (das Koelnmesse-Zitat ist bewusst englisch). Dieselbe Regel gilt für die
@@ -213,39 +212,36 @@ export type CaseQuote = {
 export type CaseGalleryItem = {
   src: string;
   alt: string;
-  /** Steuert das Seitenverhältnis der Kachel im Case-Fenster. */
+  /** Steuert das Seitenverhältnis der Kachel. */
   ratio: "wide" | "tall" | "standard";
 };
 
 export type CaseStudy = {
   /** Referenziert aus `SELECTED_WORK` (`lib/data.ts`) und `SERVICE_PAGES[].caseSlugs`. */
   slug: string;
-  /** Überschrift auf der Kachel und im Case-Fenster, z. B. „Kinospot und Social Media Spot". */
+  /** Überschrift auf Kachel und Case-Seite, z. B. „Kinospot und Social Media Spot". */
   project: string;
-  kicker?: string;
   client: string;
   year: string;
-  /** Ausgeschriebene Kategorien für die Metazeile, mit „ · " verbunden. */
-  category: string;
   /** Kategorie-Slugs aus `./workCategories.ts` — steuert die Filterleiste auf /work. */
   categories: string[];
-  /** Fließtext im Case-Fenster. Absätze mit `\n\n` trennen. */
+  /** Fließtext der Case-Seite. Absätze mit `\n\n` trennen. */
   summary: string;
   services?: string[];
   credits?: CaseCredit[];
-  /** Kachelbild und, ohne eigenes `poster`, auch das Standbild im Case-Fenster. */
+  /** Kachelbild und, ohne eigenes `poster`, auch das Standbild vor dem Film. */
   image: LocalImage;
   /**
    * Ausschnitt der Kachel auf /work als CSS `object-position`, z. B. „70% 50%".
    * Das Raster dort ist 4:5 und schneidet sonst mittig; die 16:9-Rahmen
-   * (Leistungsseite, Case-Fenster) zeigen das Bild ganz und brauchen es nicht.
+   * (Leistungsseite, Case-Seite) zeigen das Bild ganz und brauchen es nicht.
    * Seit 17.11.2026 für Motive, die nicht in der Bildmitte stehen. Vorher half
    * nur ein eigener 4:5-Zuschnitt plus `poster` (so bei `telekom`) — der passt
    * aber nicht in den 16:9-Rahmen der Leistungsseiten.
    */
   imagePosition?: string;
   poster?: LocalImage;
-  /** Vimeo- oder YouTube-URL. Ohne Wert zeigt das Case-Fenster nur das Standbild. */
+  /** Vimeo- oder YouTube-URL. Ohne Wert zeigt die Case-Seite nur das Bild. */
   video?: string;
   /**
    * Weitere Videos zum selben Case, unterhalb der Credits. `video` bleibt das
@@ -253,7 +249,7 @@ export type CaseStudy = {
    * Ohne `video` werden sie **nicht** gerendert (dann fehlt der Hauptfilm).
    *
    * ⚠️ `poster` gehört nach `public/work/` und **nicht** als externe URL: das
-   * Standbild lädt beim Öffnen des Case-Fensters, ein Thumbnail von ytimg.com
+   * Standbild lädt mit der Seite, ein Thumbnail von ytimg.com
    * würde also schon vor dem Play-Klick Daten an Google schicken und die
    * Zwei-Klick-Lösung in `VideoFacade` aushebeln. Ohne `poster` steht dort ein
    * schwarzer Rahmen mit Play-Kreis.

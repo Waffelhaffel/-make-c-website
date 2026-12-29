@@ -66,7 +66,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   await ctx.close();
 }
 
-// D) Funktionsprobe: /work Filter + Case-Fenster
+// D) Funktionsprobe: /work Filter + Klick auf eine Kachel
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
@@ -96,15 +96,10 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   });
   await sleep(1400);
   const zurueck = await p.evaluate(() => document.querySelectorAll(".grid > div").length);
-  await p.evaluate(() => document.querySelector(".grid button")?.click());
-  await sleep(1000);
-  const modal = await p.evaluate(() => {
-    const d = document.querySelector('[role="dialog"][aria-modal="true"]');
-    return { offen: !!d, titel: d?.querySelector("h2,h3")?.textContent?.slice(0, 40) ?? null };
-  });
-  await p.keyboard.press("Escape");
-  await sleep(700);
-  check("D-work-funktion", alle === CONTENT.CASES && gefiltert === CONTENT.FILTER.treffer && sichtbarGefiltert.davonUnsichtbar === 0 && zurueck === CONTENT.CASES && modal.offen && errs.length === 0, { alle, gefiltert, sichtbarGefiltert, zurueck, modal, konsole: errs.slice(0, 3) });
+  const ziel = await p.evaluate(() => { const a = document.querySelector('.grid a[href^="/work/"]'); a?.click(); return a?.getAttribute("href"); });
+  await p.waitForURL(`**${ziel}`, { timeout: 5000 }).catch(() => {});
+  const seite = new URL(p.url()).pathname;
+  check("D-work-funktion", alle === CONTENT.CASES && gefiltert === CONTENT.FILTER.treffer && sichtbarGefiltert.davonUnsichtbar === 0 && zurueck === CONTENT.CASES && seite === ziel && errs.length === 0, { alle, gefiltert, sichtbarGefiltert, zurueck, seite, konsole: errs.slice(0, 3) });
   await ctx.close();
 }
 

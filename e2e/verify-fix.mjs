@@ -149,34 +149,22 @@ console.log("\n--- 4) /work erste Reihe ---");
   await slow.close();
 }
 
-// -------------------------------------------------- 5) Scroll-Lock Case-Fenster
+// ------------------------------------------------------ 5) Scroll-Lock im Menü
 console.log("\n--- 5) Scroll-Lock ---");
 await page.goto(`${BASE}/work`, { waitUntil: "networkidle" });
 await sleep(1200);
 await page.evaluate(() => window.scrollTo(0, 300));
 await sleep(900);
 const lockVor = await y();
-await page.evaluate(() => document.querySelector(".grid button")?.click());
+await page.evaluate(() => document.querySelector('button[aria-label="Menü öffnen"]')?.click());
 await sleep(900);
+const gesperrt = await page.evaluate(() => document.body.style.overflow);
 await page.mouse.move(20, 450);
 for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 400); await sleep(30); }
 await sleep(1200);
-check("5-hintergrund-bleibt-stehen", (await y()) === lockVor, { vorher: lockVor, nachher: await y() });
+check("5-hintergrund-bleibt-stehen", gesperrt === "hidden" && (await y()) === lockVor, { overflow: gesperrt, vorher: lockVor, nachher: await y() });
 
-// Menue auf/zu waehrend Modal offen
-await page.evaluate(() => document.querySelector('button[aria-label="Menü öffnen"]')?.click());
-await sleep(700);
 await page.evaluate(() => document.querySelector('button[aria-label="Menü schließen"]')?.click());
-await sleep(800);
-const stillOpen = await page.evaluate(() => !!document.querySelector('[role="dialog"][aria-modal="true"]'));
-const ovl = await page.evaluate(() => document.body.style.overflow);
-await page.mouse.move(20, 450);
-for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 400); await sleep(30); }
-await sleep(1000);
-check("5-menue-zu-haelt-modal-lock", ovl === "hidden" && (await y()) === lockVor, { modalOffen: stillOpen, overflow: ovl, y: await y(), erwartet: lockVor });
-
-// Modal schliessen -> Scroll wieder frei
-await page.keyboard.press("Escape");
 await sleep(900);
 await page.mouse.move(720, 450);
 for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 400); await sleep(30); }

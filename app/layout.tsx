@@ -30,14 +30,20 @@ const ebGaramond = EB_Garamond({
 });
 
 
+// Startseite. „Videoagentur Köln" ist der Suchbegriff, unter dem make/c gefunden
+// werden will (User, 29.12.2026); vorher kamen weder Wort noch Ort im Titel vor.
+const TITLE = "Videoagentur Köln & Essen: Videoproduktion & KI | make/c";
+const DESCRIPTION =
+  "make/c ist eine Videoagentur in Köln und Essen: Videostrategie, Imagefilm, Motion Design, Eventvideo, Livestream, KI-Video und Studiobau. Seit 2015.";
+
 export const metadata: Metadata = {
   // metadataBase macht relative canonical-/OG-Pfade in den Unterseiten absolut.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "make/c - Video Marketing & Production",
+    default: TITLE,
     template: "%s | make/c",
   },
-  description: "make/c entwickelt und produziert Bewegtbild für Marken.",
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   // ⚠️ Hier steht **kein** `icons`-Feld — und das ist Absicht. Die Tab-Icons
   // laufen seit 13.08.2026 über die Next-Dateikonventionen `app/icon.png`,
@@ -54,14 +60,14 @@ export const metadata: Metadata = {
     locale: "de_DE",
     siteName: "make/c",
     url: SITE_URL,
-    title: "make/c - Video Marketing & Production",
-    description: "make/c entwickelt und produziert Bewegtbild für Marken.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [
       {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "make/c — Videoproduktion und Video-Marketing",
+        alt: "make/c, Videoagentur in Köln und Essen",
       },
     ],
   },

@@ -10,26 +10,20 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { AboutTeam } from "@/components/sections/AboutTeam";
 import { VideoCheck } from "@/components/sections/VideoCheck";
+import { ServiceFaq } from "@/components/services/ServiceFaq";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Contact } from "@/components/sections/Contact";
 import { FloatingContact } from "@/components/ui/FloatingContact";
-import { getCasesBySlugs } from "@/lib/content/cases";
 import { LANDING } from "@/lib/content/landing";
 import { SERVICES } from "@/lib/content/services";
-import { SELECTED_WORK } from "@/lib/data";
+import { faqGraph } from "@/lib/seo";
 
 export default function Home() {
   const data = LANDING;
 
-  // Landing zeigt nur die kuratierten Selected-Work-Kacheln — nur deren
-  // Case-Daten ans Modal geben (nicht alle 60 Cases in die Landing-Props
-  // serialisieren). `caseSlug` ist optional: Kacheln ohne zugehörigen Case
-  // fallen hier raus und werden nicht klickbar gerendert.
-  const landingCases = getCasesBySlugs(
-    SELECTED_WORK.flatMap((w) => (w.caseSlug ? [w.caseSlug] : []))
-  );
-
   return (
     <>
+      <JsonLd data={faqGraph(data.faq)} />
       <Header />
       <main id="main-content" className="bg-makec-dark min-h-screen text-white overflow-x-hidden">
         <Hero data={data.hero} />
@@ -38,10 +32,11 @@ export default function Home() {
         <Showreel data={data.showreel} />
         <Approach data={data.approach} />
         <ServiceList services={SERVICES} />
-        <SelectedWork caseStudies={landingCases} />
+        <SelectedWork />
         <Testimonials data={data.testimonials} />
         <AboutTeam data={data.about} />
         <VideoCheck />
+        <ServiceFaq faq={data.faq} />
         <Contact data={data.contact} />
       </main>
       <FloatingContact data={data.contact} />

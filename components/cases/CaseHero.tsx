@@ -7,7 +7,7 @@ import { motion, useScroll, useTransform, type MotionStyle } from "framer-motion
 
 import { LazyVideo } from "@/components/ui/LazyVideo";
 import { PillButton } from "@/components/ui/PillButton";
-import { CaseMorph } from "@/components/work/CaseOpener";
+import { CaseMorph } from "@/components/work/CaseLink";
 import { VideoFacade } from "@/components/work/VideoFacade";
 import type { CaseStudy, LocalImage } from "@/lib/content/types";
 
@@ -15,6 +15,8 @@ type CaseHeroProps = {
   item: CaseStudy;
   hero: LocalImage;
   loop?: string;
+  /** Kleines Bild: startet unscharf, siehe `CasePage.klein`. */
+  klein?: boolean;
 };
 
 /** Anteil der angehefteten Strecke, nach dem das Bild im Rahmen angekommen ist. */
@@ -33,7 +35,7 @@ const ANGEKOMMEN = 0.83;
  *  - Kommt jemand mit der Tab-Taste auf den Play-Knopf, springt die Seite zum
  *    Video, statt den Fokus unter dem Bild zu verstecken.
  */
-export function CaseHero({ item, hero, loop }: CaseHeroProps) {
+export function CaseHero({ item, hero, loop, klein }: CaseHeroProps) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70px", "end end"] });
   const p = useTransform(scrollYProgress, [0, ANGEKOMMEN], [0, 1]);
@@ -47,7 +49,7 @@ export function CaseHero({ item, hero, loop }: CaseHeroProps) {
   return (
     <motion.section
       ref={ref}
-      className="case-hero bg-makec-dark"
+      className={`case-hero bg-makec-dark ${klein ? "case-klein" : ""} ${item.video ? "" : "case-ohne-film"}`}
       style={{ "--p": p, "--bild": bild, "--titel": titel } as MotionStyle}
     >
       <span id="film" className="case-anker" aria-hidden="true" />
@@ -61,6 +63,7 @@ export function CaseHero({ item, hero, loop }: CaseHeroProps) {
                 fill
                 priority
                 sizes="100vw"
+                style={{ objectPosition: hero.src === item.image.src ? item.imagePosition : undefined }}
                 className={`object-cover ${loop ? "" : "animate-[case-zoom_24s_ease-in-out_infinite_alternate]"}`}
               />
               {loop && (

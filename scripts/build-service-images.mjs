@@ -21,6 +21,7 @@
  * Zum Tauschen die Dateinamen hier vertauschen, Skript neu laufen lassen — die
  * Pfade in `lib/leistungen.ts` bleiben dabei unverändert.
  */
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,7 +35,9 @@ const OUT = path.join(ROOT, "public", "leistungen-bilder");
 const MAX_WIDTH = 1600;
 const QUALITY = 82;
 
-/** Leistungs-Slug → [Bild 1 (Textblock), Bild 2 (Band)] */
+const STUDIO = "../leistungen-loops/Makec_Web_Loop_Studiobau.mp4";
+
+/** Leistungs-Slug → [Bild 1 (Textblock), Bild 2 (Band)]; Datei oder [Film, Sekunde] */
 const MAPPING = {
   "video-strategie": ["A7400168.jpg", "A7400415.jpg"],
   "video-produktion": ["A7400507.jpg", "A7400432.jpg"],
@@ -46,7 +49,13 @@ const MAPPING = {
   // Band, die Nahaufnahme am Gimbal steht unbeschnitten im 3:2-Rahmen — im
   // 21:9-Band hätte sie der Person links den Kopf gekappt.
   "branded-entertainment": ["A7409669.jpg", "A7408896.jpg"],
-  studiobau: ["A7409855.jpg", "A7409933.jpg"],
+  // Seit 29.12.2026 Einzelbilder aus dem Studiobau-Film (FOM-Studio): die beiden
+  // Set-Fotos davor (A7409855, A7409933) zeigten einen Filmdreh mit liegenden
+  // Darstellern, kein Studio (User-Meldung). ⚠️ 2,4–4,4 s tragen die
+  // Schrift „FULLY FLEXIBLE". ⚠️ Der neue Name (`studiobau-film-…`) ist Absicht:
+  // Next und Vercel cachen Bilder nach Pfad und zeigten unter dem alten Namen
+  // weiter die alten Fotos.
+  "studiobau-film": [[STUDIO, 4.7], [STUDIO, 1.2]],
 };
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -55,7 +64,8 @@ let vorher = 0;
 let nachher = 0;
 
 for (const [slug, dateien] of Object.entries(MAPPING)) {
-  for (const [i, datei] of dateien.entries()) {
+  for (const [i, eintrag] of dateien.entries()) {
+    const [datei, sekunde] = [eintrag].flat();
     const src = path.join(SRC, datei);
     if (!fs.existsSync(src)) {
       console.log(`übersprungen (fehlt): ${datei}`);
@@ -63,8 +73,13 @@ for (const [slug, dateien] of Object.entries(MAPPING)) {
     }
 
     const ziel = path.join(OUT, `${slug}-${i + 1}.webp`);
-    const meta = await sharp(src).metadata();
-    await sharp(src)
+    // Umweg über PNG: der Homebrew-ffmpeg hat keinen WebP-Encoder.
+    const bild =
+      sekunde === undefined
+        ? src
+        : execFileSync("ffmpeg", ["-v", "error", "-ss", sekunde, "-i", src, "-frames:v", 1, "-f", "image2pipe", "-vcodec", "png", "-"].map(String), { maxBuffer: 1 << 26 });
+    const meta = await sharp(bild).metadata();
+    await sharp(bild)
       .resize({ width: Math.min(MAX_WIDTH, meta.width), withoutEnlargement: true })
       .webp({ quality: QUALITY })
       .toFile(ziel);

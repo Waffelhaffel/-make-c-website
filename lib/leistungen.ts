@@ -844,12 +844,12 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     loopVideo: "/leistungen-loops/studiobau.mp4",
     images: [
       {
-        src: "/leistungen-bilder/studiobau-1.webp",
-        alt: "Studioaufbau mit heller Hohlkehle, Licht und Kamerateam bei der Produktion",
+        src: "/leistungen-bilder/studiobau-film-1.webp",
+        alt: "Fertig gebautes Corporate Studio mit Moderationspult, Lichtlinien und LED-Wand",
       },
       {
-        src: "/leistungen-bilder/studiobau-2.webp",
-        alt: "Kamera auf einer Fahrt über das Set eines eingerichteten Studios",
+        src: "/leistungen-bilder/studiobau-film-2.webp",
+        alt: "Fest installierte Scheinwerfer an der Decke eines Corporate Studios",
       },
     ],
     cta: {
